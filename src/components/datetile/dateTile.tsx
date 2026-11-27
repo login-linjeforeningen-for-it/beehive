@@ -27,7 +27,7 @@ export default function DateTile({
 }: DateTileProps) {
     const [lang, setLang] = useState<Lang>('no')
     const sTime = new Date(startDate)
-    const eTime = new Date(endDate)
+    const eTime = new Date(Math.max(sTime.getTime(), new Date(endDate).getTime() - 6 * 60 * 60 * 1000))
     const sDate = sTime.getDate()
     const eDate = eTime.getDate()
     const sMonth = sTime.getMonth()
