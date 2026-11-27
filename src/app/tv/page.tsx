@@ -99,6 +99,7 @@ export default async function TV() {
                     --color-text-disabled: var(--color-grey-800);
                     --color-bg-surface: var(--color-bg-body);
                 }
+                [style*='background'] { --color-white: #fff; filter: brightness(0.85); }
                 body {
                     animation: tv-x 420s steps(16) -${now}ms infinite alternate,
                         tv-y 660s steps(16) -${now}ms infinite alternate;
