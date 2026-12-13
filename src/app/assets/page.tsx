@@ -2,34 +2,29 @@ import { Fragment } from 'react'
 import Link from 'next/link'
 import { Folder, FileIcon, Download } from 'lucide-react'
 import CopyButton from './CopyButton'
+import config from '@config'
 
-const S3_BASE = 'https://tekkom-assets.s3.de.io.cloud.ovh.net'
+const S3_BASE = `${config.url.cdn}/assets`
 
 type S3File = { key: string; size: number }
 type S3Dir = { prefix: string }
 
+async function fetchAssets(): Promise<S3File[]> {
+    const res = await fetch(`${config.url.workerbee}/assets`, { next: { revalidate: 300 } })
+    if (!res.ok) return []
+    const data: { objects: { key: string; sizeBytes: number }[] } = await res.json()
+    return data.objects.map((o) => ({ key: o.key.slice('assets/'.length), size: o.sizeBytes }))
+}
+
 async function fetchCategories(): Promise<S3Dir[]> {
-    const res = await fetch(`${S3_BASE}/?delimiter=/`, { next: { revalidate: 300 } })
-    const xml = await res.text()
-    const dirs: S3Dir[] = []
-    for (const m of xml.matchAll(/<CommonPrefixes>([\s\S]*?)<\/CommonPrefixes>/g)) {
-        const pfx = m[1].match(/<Prefix>(.*?)<\/Prefix>/)?.[1] ?? ''
-        if (pfx) dirs.push({ prefix: pfx })
-    }
-    return dirs
+    const files = await fetchAssets()
+    const prefixes = new Set(files.filter((f) => f.key.includes('/')).map((f) => `${f.key.split('/')[0]}/`))
+    return Array.from(prefixes).sort().map((prefix) => ({ prefix }))
 }
 
 async function fetchAllFiles(prefix: string): Promise<S3File[]> {
-    const qs = new URLSearchParams({ prefix })
-    const res = await fetch(`${S3_BASE}/?${qs.toString()}`, { next: { revalidate: 300 } })
-    const xml = await res.text()
-    const files: S3File[] = []
-    for (const m of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
-        const key = m[1].match(/<Key>(.*?)<\/Key>/)?.[1] ?? ''
-        const size = parseInt(m[1].match(/<Size>(.*?)<\/Size>/)?.[1] ?? '0')
-        if (key && !key.endsWith('/')) files.push({ key, size })
-    }
-    return files
+    const files = await fetchAssets()
+    return files.filter((f) => f.key.startsWith(prefix))
 }
 
 function formatSize(bytes: number): string {
