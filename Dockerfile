@@ -1,5 +1,5 @@
 # Builder
-FROM oven/bun:alpine AS builder
+FROM oven/bun:1.4.5-alpine AS builder
 WORKDIR /app
 
 COPY package.json bun.lock bunfig.toml ./
@@ -10,10 +10,10 @@ RUN bun run lint
 RUN bun run build
 
 # Runtime
-FROM oven/bun:alpine
+FROM oven/bun:1.4.5-alpine
 WORKDIR /app
 
-RUN apk add --no-cache varnish=7.7.3-r0 \
+RUN apk upgrade --no-cache && apk add --no-cache varnish=7.7.3-r0 \
     && addgroup -S app && adduser -S app -G app
 
 COPY --from=builder --chown=app:app /app/.next/standalone ./
