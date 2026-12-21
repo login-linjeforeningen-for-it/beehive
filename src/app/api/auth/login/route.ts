@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
         redirectPath: config.authPath.callback,
     })
 
-    if (redirect && response instanceof NextResponse) {
+    if (redirect && new URL(redirect, request.url).origin === request.nextUrl.origin && response instanceof NextResponse) {
         response.cookies.set('redirect_after_login', redirect, {
             path: '/',
             sameSite: 'lax',
