@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len */
 type WrenchProps = {
     className: string
 }

@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len */
 import { adjustBrightnessHex, createGradient, isValidHex } from '@/utils/colorManipulation'
 
 export default function DefaultBedpresBanner({ color, transition = true, className = '' }: ColorTransitionClassNameProps) {

@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len */
 export default function StyretLogo() {
     return (
         <svg className='styret-logo committee-logo' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'>

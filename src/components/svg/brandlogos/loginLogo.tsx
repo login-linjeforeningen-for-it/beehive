@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len */
 import { Decoration } from '@components/decoration/wrapper'
 
 export default function LoginLogo() {
