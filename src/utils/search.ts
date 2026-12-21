@@ -13,14 +13,14 @@ function toBase64Url(bytes: Uint8Array): string {
         binary += String.fromCharCode(bytes[i])
     }
 
-    return btoa(binary)
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=+$/g, '')
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')
 }
 
 function fromBase64Url(value: string): Uint8Array {
-    const padded = value.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(value.length / 4) * 4, '=')
+    const padded = value
+        .replace(/-/g, '+')
+        .replace(/_/g, '/')
+        .padEnd(Math.ceil(value.length / 4) * 4, '=')
     const binary = atob(padded)
     const bytes = new Uint8Array(binary.length)
 
@@ -59,8 +59,11 @@ export function buildEngineUrl(query: string, engine: EngineKey): string {
     const encodedQuery = encodeURIComponent(query)
 
     switch (engine) {
-        case 'duckduckgo': return `https://duckduckgo.com/?q=${encodedQuery}`
-        case 'google': return `https://www.google.com/search?q=${encodedQuery}`
-        default: return `https://search.brave.com/search?q=${encodedQuery}`
+        case 'duckduckgo':
+            return `https://duckduckgo.com/?q=${encodedQuery}`
+        case 'google':
+            return `https://www.google.com/search?q=${encodedQuery}`
+        default:
+            return `https://search.brave.com/search?q=${encodedQuery}`
     }
 }

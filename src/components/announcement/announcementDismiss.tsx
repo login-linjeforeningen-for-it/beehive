@@ -11,11 +11,7 @@ interface AnnouncementDismissProps {
     children: ReactNode
 }
 
-export default function AnnouncementDismiss({
-    cookieName,
-    closeLabel,
-    children
-}: AnnouncementDismissProps) {
+export default function AnnouncementDismiss({ cookieName, closeLabel, children }: AnnouncementDismissProps) {
     const [visible, setVisible] = useState(true)
 
     function handleClose() {

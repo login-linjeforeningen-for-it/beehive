@@ -63,15 +63,18 @@ export default function AlbumImages({ images, albumId, albumNameNo, albumNameEn,
         }
     }, [lightboxIndex])
 
-    const navigate = useCallback((direction: number) => {
-        setLightboxIndex((prev) => {
-            if (prev === null) return null
-            const next = prev + direction
-            if (next < 0) return 0
-            if (next >= images.length) return images.length - 1
-            return next
-        })
-    }, [images.length])
+    const navigate = useCallback(
+        (direction: number) => {
+            setLightboxIndex((prev) => {
+                if (prev === null) return null
+                const next = prev + direction
+                if (next < 0) return 0
+                if (next >= images.length) return images.length - 1
+                return next
+            })
+        },
+        [images.length]
+    )
 
     useEffect(() => {
         if (lightboxIndex !== null) {
@@ -110,9 +113,7 @@ export default function AlbumImages({ images, albumId, albumNameNo, albumNameEn,
                         <div className='absolute inset-0 bg-(--color-bg-surface-raised) animate-pulse' />
                         <Image
                             src={getImageUrl(img)}
-                            alt={`${lang === 'no'
-                                ? albumNameNo
-                                : albumNameEn} - ${index + 1}`}
+                            alt={`${lang === 'no' ? albumNameNo : albumNameEn} - ${index + 1}`}
                             fill
                             sizes='(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw'
                             className='object-cover'
@@ -174,7 +175,10 @@ export default function AlbumImages({ images, albumId, albumNameNo, albumNameEn,
 
                     {lightboxIndex > 0 && (
                         <button
-                            onClick={(e) => { e.stopPropagation(); navigate(-1) }}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                navigate(-1)
+                            }}
                             className='absolute left-4 p-2 text-white/75 hover:text-white transition-colors z-50 hidden md:block'
                             aria-label='Previous image'
                         >
@@ -188,9 +192,7 @@ export default function AlbumImages({ images, albumId, albumNameNo, albumNameEn,
                         )}
                         <Image
                             src={getImageUrl(images[lightboxIndex]!)}
-                            alt={`${lang === 'no'
-                                ? albumNameNo
-                                : albumNameEn} - ${lightboxIndex + 1}`}
+                            alt={`${lang === 'no' ? albumNameNo : albumNameEn} - ${lightboxIndex + 1}`}
                             fill
                             className={`object-contain transition-opacity duration-300 ${isImageLoading ? 'opacity-0' : 'opacity-100'}`}
                             sizes='100vw'
@@ -202,7 +204,10 @@ export default function AlbumImages({ images, albumId, albumNameNo, albumNameEn,
 
                     {lightboxIndex < images.length - 1 && (
                         <button
-                            onClick={(e) => { e.stopPropagation(); navigate(1) }}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                navigate(1)
+                            }}
                             className='absolute right-4 p-2 text-white/75 hover:text-white transition-colors z-50 hidden md:block'
                             aria-label='Next image'
                         >
@@ -213,13 +218,19 @@ export default function AlbumImages({ images, albumId, albumNameNo, albumNameEn,
                     {lightboxIndex > 0 && (
                         <div
                             className='absolute inset-y-0 left-0 w-1/4 z-40 md:hidden'
-                            onClick={(e) => { e.stopPropagation(); navigate(-1) }}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                navigate(-1)
+                            }}
                         />
                     )}
                     {lightboxIndex < images.length - 1 && (
                         <div
                             className='absolute inset-y-0 right-0 w-1/4 z-40 md:hidden'
-                            onClick={(e) => { e.stopPropagation(); navigate(1) }}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                navigate(1)
+                            }}
                         />
                     )}
                 </div>

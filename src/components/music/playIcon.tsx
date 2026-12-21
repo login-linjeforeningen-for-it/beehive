@@ -1,4 +1,4 @@
-export default function PlayIcon({noColor}: {noColor?: boolean}) {
+export default function PlayIcon({ noColor }: { noColor?: boolean }) {
     const color = noColor ? 'bg-neutral-400' : 'bg-(--color-primary-500)'
     return (
         <div className='flex items-end gap-1 h-5'>

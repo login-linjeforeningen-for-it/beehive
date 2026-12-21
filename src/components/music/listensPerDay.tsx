@@ -28,14 +28,14 @@ export default function ListensPerDayChart({ data, text }: ListensPerDayProps) {
     const chartData = data.map((d) => ({
         key: new Date(d.day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
         count: d.total_songs_played,
-        raw: d,
+        raw: d
     }))
 
     const width = 500
     const height = 160
     const padding = { top: 15, right: 20, bottom: 25, left: 15 }
     const spacing = 22
-    const maxCount = Math.max(...chartData.map(d => d.count))
+    const maxCount = Math.max(...chartData.map((d) => d.count))
     const minCount = 0
     const days = chartData.length
     const visible = 14
@@ -43,8 +43,7 @@ export default function ListensPerDayChart({ data, text }: ListensPerDayProps) {
     const fullWidth = dayWidth * days
 
     function yScale(count: number) {
-        return height - padding.bottom - ((count - minCount)
-            / (maxCount - minCount || 1)) * (height - padding.top - padding.bottom)
+        return height - padding.bottom - ((count - minCount) / (maxCount - minCount || 1)) * (height - padding.top - padding.bottom)
     }
 
     function generateYTicks(max: number) {
@@ -60,7 +59,7 @@ export default function ListensPerDayChart({ data, text }: ListensPerDayProps) {
         const magnitude = Math.pow(10, Math.floor(Math.log10(max)))
 
         for (const base of bases) {
-            const step = base * magnitude / 10
+            const step = (base * magnitude) / 10
             for (let v = step; v < max; v += step) {
                 if (v > 0 && v < max) ticks.add(Math.round(v))
             }
@@ -117,14 +116,7 @@ export default function ListensPerDayChart({ data, text }: ListensPerDayProps) {
                     )}
                 >
                     <div style={{ width: `${width}px` }}>
-
-                        <svg
-                            viewBox={`0 0 ${fullWidth} ${height}`}
-                            width={fullWidth}
-                            height={height}
-                            className='h-auto'
-                        >
-
+                        <svg viewBox={`0 0 ${fullWidth} ${height}`} width={fullWidth} height={height} className='h-auto'>
                             <defs>
                                 <linearGradient id='chartGradient' x1='0' y1='0' x2='0' y2='1'>
                                     <stop offset='0%' stopColor='#fd8738DD' stopOpacity='0.35' />
@@ -160,12 +152,18 @@ export default function ListensPerDayChart({ data, text }: ListensPerDayProps) {
 
                 <div className='font-semibold text-sm flex gap-1'>
                     <p>{new Date(display.day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
-                    <p className='opacity-50'>· {display.total_songs_played} {text.songs_played}</p>
+                    <p className='opacity-50'>
+                        · {display.total_songs_played} {text.songs_played}
+                    </p>
                 </div>
                 <div className='space-y-1'>
                     <p className='font-semibold text-md'>{text.most_played}</p>
-                    <p>{display.listens} {text.listens}</p>
-                    <p className='opacity-80'>{display.song} · {display.artist}</p>
+                    <p>
+                        {display.listens} {text.listens}
+                    </p>
+                    <p className='opacity-80'>
+                        {display.song} · {display.artist}
+                    </p>
                     <p className='opacity-60'>{display.album}</p>
                 </div>
             </div>

@@ -16,8 +16,8 @@ type PageProps = {
     searchParams: Promise<{ [key: string]: string | undefined }>
 }
 
-export default async function Page({searchParams}: PageProps) {
-    const filters = (await searchParams)
+export default async function Page({ searchParams }: PageProps) {
+    const filters = await searchParams
     const eventsView = filters.view ? `${filters.view}-view` : 'list-view'
     const categories = typeof filters.categories === 'string' ? filters.categories : undefined
     const lang = normalizeLang((await cookies()).get('lang')?.value)
@@ -29,14 +29,13 @@ export default async function Page({searchParams}: PageProps) {
         limit
     })
 
-    const events = (typeof eventsResponse === 'string'
-        ? []
-        : (Array.isArray(eventsResponse.events) ? eventsResponse.events : []))
-        .filter((event: GetEventProps) => {
+    const events = (typeof eventsResponse === 'string' ? [] : Array.isArray(eventsResponse.events) ? eventsResponse.events : []).filter(
+        (event: GetEventProps) => {
             const start = new Date(event.time_end).getTime()
             const now = new Date().getTime()
             return start - now > 0
-        })
+        }
+    )
     const { currentWeekEvents, nextWeekEvents, futureEvents } = groupEvents(events)
 
     const response: Record<string, FilterDefinition> = {}
@@ -56,15 +55,13 @@ export default async function Page({searchParams}: PageProps) {
                     <GroupToggle
                         options={[
                             {
-                                leadingIcon: (
-                                    <GridView className='w-6 fill-(--color-text-main)' />
-                                ),
+                                leadingIcon: <GridView className='w-6 fill-(--color-text-main)' />,
                                 name: 'grid'
                             },
                             {
-                                leadingIcon: (<ListBulleted className='w-6 fill-(--color-text-main)' />),
+                                leadingIcon: <ListBulleted className='w-6 fill-(--color-text-main)' />,
                                 name: 'list'
-                            },
+                            }
                         ]}
                         groupVariant='ghost'
                         buttonVariant='ghost'
@@ -73,8 +70,10 @@ export default async function Page({searchParams}: PageProps) {
                 </div>
             </div>
             <div className='page-section--without-gaps'>
-                <div className='p-[0_0.5rem] 400px:p-[0_1rem] 800px:p-[0_2rem]
-                1000px:grid 1000px:grid-cols-[17rem_auto] 1000px:gap-[3vw]'>
+                <div
+                    className='p-[0_0.5rem] 400px:p-[0_1rem] 800px:p-[0_2rem]
+                1000px:grid 1000px:grid-cols-[17rem_auto] 1000px:gap-[3vw]'
+                >
                     <div className='1000px:order-1 flex flex-col'>
                         <div className='w-full'>
                             <FilterItem filterData={response} />
@@ -83,14 +82,15 @@ export default async function Page({searchParams}: PageProps) {
                                     size='medium'
                                     variant='secondary-outlined'
                                     target='_self'
-                                    trailingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)'/>}
+                                    trailingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)' />}
                                     href='https://workerbee.login.no/api/calendar'
                                 >
                                     {text.calendar}
                                 </Button>
                             </div>
                         </div>
-                        <div className='flex gap-2 items-center right-0 left-28
+                        <div
+                            className='flex gap-2 items-center right-0 left-28
                             justify-between absolute mx-2 400px:mx-4 800px:mx-8
                             1000px:hidden'
                         >
@@ -99,7 +99,7 @@ export default async function Page({searchParams}: PageProps) {
                                     size='medium'
                                     variant='secondary-outlined'
                                     target='_self'
-                                    trailingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)'/>}
+                                    trailingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)' />}
                                     href='https://workerbee.login.no/api/calendar'
                                 >
                                     {text.calendar}
@@ -110,21 +110,19 @@ export default async function Page({searchParams}: PageProps) {
                                 size='medium'
                                 variant='secondary-outlined'
                                 target='_self'
-                                leadingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)'/>}
+                                leadingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)' />}
                                 href='https://workerbee.login.no/api/calendar'
                             />
                             <GroupToggle
                                 options={[
                                     {
-                                        leadingIcon: (
-                                            <GridView className='w-6 fill-(--color-text-main)' />
-                                        ),
+                                        leadingIcon: <GridView className='w-6 fill-(--color-text-main)' />,
                                         name: 'grid'
                                     },
                                     {
-                                        leadingIcon: (<ListBulleted className='w-6 fill-(--color-text-main)' />),
+                                        leadingIcon: <ListBulleted className='w-6 fill-(--color-text-main)' />,
                                         name: 'list'
-                                    },
+                                    }
                                 ]}
                                 groupVariant='secondary-outlined'
                                 size='medium'
@@ -139,17 +137,20 @@ export default async function Page({searchParams}: PageProps) {
                                     : '--list-view'
                             }`}
                         >
-
                             {currentWeekEvents?.length > 0 && (
                                 <>
                                     {eventsView == 'list-view' && (
-                                        <div className='relative m-[1.2rem_0.5rem_0.2rem_0.5rem]
+                                        <div
+                                            className='relative m-[1.2rem_0.5rem_0.2rem_0.5rem]
                                             before:content-[""] before:absolute before:top-[50%]
                                             before:w-full before:h-[0.13rem] before:bg-(--color-border-default)
-                                            600px:mr-4 600px:ml-4 mt-[0.2rem]'>
-                                            <p className='g-(--color-bg-body)] text-(--color-text-discreet)
+                                            600px:mr-4 600px:ml-4 mt-[0.2rem]'
+                                        >
+                                            <p
+                                                className='g-(--color-bg-body)] text-(--color-text-discreet)
                                                 font-medium text-[0.9rem] tracking-[0.15em] w-fit p-[0_1rem]
-                                                m-[0_auto] z-2 block relative'>
+                                                m-[0_auto] z-2 block relative'
+                                            >
                                                 {text.thisWeek}
                                             </p>
                                         </div>
@@ -160,30 +161,29 @@ export default async function Page({searchParams}: PageProps) {
                                                 key={e.id}
                                                 event={e}
                                                 highlight={e.highlight}
-                                                variant={
-                                                    eventsView === 'grid-view'
-                                                        ? 'card'
-                                                        : 'list-item'
-                                                }
+                                                variant={eventsView === 'grid-view' ? 'card' : 'list-item'}
                                             />
                                         </li>
                                     ))}
                                 </>
-                            )
-                            }
+                            )}
 
                             {nextWeekEvents?.length > 0 && (
                                 <>
                                     {eventsView == 'list-view' && (
-                                        <div className='relative m-[1.2rem_0.5rem_0.2rem_0.5rem]
+                                        <div
+                                            className='relative m-[1.2rem_0.5rem_0.2rem_0.5rem]
                                             before:content-[""] before:absolute before:top-[50%]
                                             before:w-full before:h-[0.13rem] before:bg-(--color-border-default)
-                                            600px:mr-4 600px:ml-4'>
-                                            <p className='bg-(--color-bg-body)
+                                            600px:mr-4 600px:ml-4'
+                                        >
+                                            <p
+                                                className='bg-(--color-bg-body)
                                                 text-(--color-text-discreet)
                                                 font-medium text-[0.9rem]
                                                 tracking-[0.15em] w-fit p-[0_1rem]
-                                                m-[0_auto] z-2 block relative'>
+                                                m-[0_auto] z-2 block relative'
+                                            >
                                                 {text.nextWeek}
                                             </p>
                                         </div>
@@ -194,31 +194,30 @@ export default async function Page({searchParams}: PageProps) {
                                                 key={e.id}
                                                 event={e}
                                                 highlight={e.highlight}
-                                                variant={
-                                                    eventsView === 'grid-view'
-                                                        ? 'card'
-                                                        : 'list-item'
-                                                }
+                                                variant={eventsView === 'grid-view' ? 'card' : 'list-item'}
                                             />
                                         </li>
                                     ))}
                                 </>
-                            )
-                            }
+                            )}
 
                             {futureEvents?.length > 0 && (
                                 <>
                                     {eventsView == 'list-view' && currentWeekEvents?.length + nextWeekEvents?.length > 0 && (
-                                        <div className='relative m-[1.2rem_0.5rem_0.2rem_0.5rem]
+                                        <div
+                                            className='relative m-[1.2rem_0.5rem_0.2rem_0.5rem]
                                             before:content-[""] before:absolute before:top-[50%]
                                             before:w-full before:h-[0.13rem] before:bg-(--color-border-default)
-                                            600px:mr-4 600px:ml-4'>
-                                            <p className='bg-(--color-bg-body)
+                                            600px:mr-4 600px:ml-4'
+                                        >
+                                            <p
+                                                className='bg-(--color-bg-body)
                                                 text-(--color-text-discreet)
                                                 font-medium text-[0.9rem]
                                                 tracking-[0.15em]
                                                 w-fit p-[0_1rem] m-[0_auto]
-                                                z-2 block relative'>
+                                                z-2 block relative'
+                                            >
                                                 {text.later}
                                             </p>
                                         </div>
@@ -229,17 +228,12 @@ export default async function Page({searchParams}: PageProps) {
                                                 key={e.id}
                                                 event={e}
                                                 highlight={e.highlight}
-                                                variant={
-                                                    eventsView === 'grid-view'
-                                                        ? 'card'
-                                                        : 'list-item'
-                                                }
+                                                variant={eventsView === 'grid-view' ? 'card' : 'list-item'}
                                             />
                                         </li>
                                     ))}
                                 </>
-                            )
-                            }
+                            )}
                         </ul>
                     </div>
                 </div>
@@ -255,7 +249,7 @@ function getLabelKeyWithLang(key: string) {
 
         return {
             no: labelNo,
-            en: labelEn,
+            en: labelEn
         }
     }
 }
@@ -269,20 +263,11 @@ async function getCategoryFilters() {
 
         const title = {
             en: 'Categories',
-            no: 'Kategorier',
+            no: 'Kategorier'
         }
 
-        return prepFilter(
-            categoryFilterData,
-            'categories',
-            title,
-            'id',
-            getLabelKeyWithLang('name'),
-            'count',
-            'check',
-            true
-        )
-    } catch(error) {
+        return prepFilter(categoryFilterData, 'categories', title, 'id', getLabelKeyWithLang('name'), 'count', 'check', true)
+    } catch (error) {
         console.error(`Error fetching category filters: ${error}`)
         return null
     }
@@ -317,10 +302,7 @@ function groupEvents(eventsArray: GetEventProps[]) {
 
         if (eventDate >= startOfWeek && eventDate < startOfNextWeek) {
             currentWeekEvents.push(event)
-        } else if (
-            eventDate >= startOfNextWeek &&
-            eventDate < startOfWeekAfterNextWeek
-        ) {
+        } else if (eventDate >= startOfNextWeek && eventDate < startOfWeekAfterNextWeek) {
             nextWeekEvents.push(event)
         } else {
             futureEvents.push(event)
@@ -330,6 +312,6 @@ function groupEvents(eventsArray: GetEventProps[]) {
     return {
         currentWeekEvents,
         nextWeekEvents,
-        futureEvents,
+        futureEvents
     }
 }

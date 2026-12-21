@@ -64,7 +64,7 @@ export default async function Policy() {
                         <p className='p-regular'>{text.policy.download}</p>
                     </section>
                 </div>
-                <Contact/>
+                <Contact />
             </div>
         </div>
     )

@@ -19,7 +19,9 @@ async function fetchAssets(): Promise<S3File[]> {
 async function fetchCategories(): Promise<S3Dir[]> {
     const files = await fetchAssets()
     const prefixes = new Set(files.filter((f) => f.key.includes('/')).map((f) => `${f.key.split('/')[0]}/`))
-    return Array.from(prefixes).sort().map((prefix) => ({ prefix }))
+    return Array.from(prefixes)
+        .sort()
+        .map((prefix) => ({ prefix }))
 }
 
 async function fetchAllFiles(prefix: string): Promise<S3File[]> {
@@ -38,7 +40,7 @@ function isImage(key: string): boolean {
 }
 
 const SPLIT_BG: React.CSSProperties = {
-    background: 'linear-gradient(135deg, #f0f0f0 50%, #1e1e1e 50%)',
+    background: 'linear-gradient(135deg, #f0f0f0 50%, #1e1e1e 50%)'
 }
 
 function previewStyle(key: string): React.CSSProperties {
@@ -88,9 +90,7 @@ export default async function AssetsPage({ searchParams }: PageProps) {
             <div className='page-container min-h-[calc(100vh-var(--h-topbar))]'>
                 <div className='page-section--normal flex flex-col gap-8 pb-16'>
                     <h1 className='heading-1 heading-1--top-left-corner'>Assets</h1>
-                    <p className='p-highlighted'>
-                        Logos, images, and marketing material for Login.
-                    </p>
+                    <p className='p-highlighted'>Logos, images, and marketing material for Login.</p>
                     <div className='grid grid-cols-2 gap-4 500px:grid-cols-3 800px:grid-cols-4'>
                         {categories.map((cat) => (
                             <Link
@@ -104,7 +104,7 @@ export default async function AssetsPage({ searchParams }: PageProps) {
                                     className='size-5 shrink-0'
                                     style={{
                                         stroke: 'var(--color-primary)',
-                                        fill: 'color-mix(in srgb, var(--color-primary) 15%, transparent)',
+                                        fill: 'color-mix(in srgb, var(--color-primary) 15%, transparent)'
                                     }}
                                 />
                                 <span className='text-(--color-text-main) font-medium text-sm truncate capitalize'>
@@ -131,7 +131,6 @@ export default async function AssetsPage({ searchParams }: PageProps) {
     return (
         <div className='page-container min-h-[calc(100vh-var(--h-topbar))]'>
             <div className='page-section--normal flex flex-col gap-8 pb-16'>
-
                 {/* Header + breadcrumb */}
                 <h1 className='heading-1 heading-1--top-left-corner capitalize'>{categoryName}</h1>
                 <nav className='flex items-center gap-2 text-sm text-(--color-text-regular)'>
@@ -147,9 +146,7 @@ export default async function AssetsPage({ searchParams }: PageProps) {
                 {/* File groups */}
                 {sortedGroups.map(([group, groupFiles]) => (
                     <section key={group} className='flex flex-col gap-4'>
-                        {group && (
-                            <h2 className='heading-2 capitalize'>{group.replace(/-/g, ' ')}</h2>
-                        )}
+                        {group && <h2 className='heading-2 capitalize'>{group.replace(/-/g, ' ')}</h2>}
                         <div className='grid grid-cols-2 gap-4 500px:grid-cols-3 800px:grid-cols-4'>
                             {groupFiles.map((file) => {
                                 const url = `${S3_BASE}/${file.key}`
@@ -169,18 +166,16 @@ export default async function AssetsPage({ searchParams }: PageProps) {
                                             style={previewStyle(file.key)}
                                         >
                                             {img ? (
-                                                <img
-                                                    src={url}
-                                                    alt={name}
-                                                    className='max-h-28 max-w-full object-contain p-4'
-                                                />
+                                                <img src={url} alt={name} className='max-h-28 max-w-full object-contain p-4' />
                                             ) : (
                                                 <FileIcon className='size-10 opacity-30' />
                                             )}
                                             {ext && (
-                                                <span className='absolute top-2 right-2 px-1.5 py-0.5 rounded
+                                                <span
+                                                    className='absolute top-2 right-2 px-1.5 py-0.5 rounded
                                                     text-[10px] font-mono font-bold uppercase leading-none
-                                                    bg-black/50 text-white'>
+                                                    bg-black/50 text-white'
+                                                >
                                                     {ext}
                                                 </span>
                                             )}
@@ -188,15 +183,10 @@ export default async function AssetsPage({ searchParams }: PageProps) {
 
                                         {/* Info */}
                                         <div className='flex flex-col gap-2 p-3'>
-                                            <p
-                                                className='text-(--color-text-main) text-sm font-medium truncate'
-                                                title={name}
-                                            >
+                                            <p className='text-(--color-text-main) text-sm font-medium truncate' title={name}>
                                                 {name}
                                             </p>
-                                            <p className='text-(--color-text-regular) text-xs'>
-                                                {formatSize(file.size)}
-                                            </p>
+                                            <p className='text-(--color-text-regular) text-xs'>{formatSize(file.size)}</p>
                                             <div className='flex gap-2 pt-1'>
                                                 <a
                                                     href={url}
@@ -221,9 +211,7 @@ export default async function AssetsPage({ searchParams }: PageProps) {
                     </section>
                 ))}
 
-                {files.length === 0 && (
-                    <p className='p-regular'>This category is empty.</p>
-                )}
+                {files.length === 0 && <p className='p-regular'>This category is empty.</p>}
             </div>
         </div>
     )

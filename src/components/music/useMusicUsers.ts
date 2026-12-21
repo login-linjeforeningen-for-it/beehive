@@ -15,7 +15,7 @@ type MusicUsersData = {
 async function fetchMusicUsers(): Promise<MusicUsersData | null> {
     const response = await fetch(MUSIC_USERS_KEY, {
         credentials: 'same-origin',
-        cache: 'no-store',
+        cache: 'no-store'
     })
 
     if (response.status === 403) {
@@ -33,7 +33,7 @@ async function unlockMusicUsers() {
     const response = await fetch('/api/music/users/unlock', {
         method: 'POST',
         credentials: 'same-origin',
-        cache: 'no-store',
+        cache: 'no-store'
     })
 
     if (!response.ok) {

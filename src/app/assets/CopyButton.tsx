@@ -22,10 +22,7 @@ export default function CopyButton({ url }: { url: string }) {
                 bg-(--color-btn-primary-bg) text-(--color-btn-primary-text)
                 hover:brightness-95'
         >
-            {copied
-                ? <Check className='size-3.5' />
-                : <Link className='size-3.5' />
-            }
+            {copied ? <Check className='size-3.5' /> : <Link className='size-3.5' />}
             {copied ? 'Copied' : 'Copy'}
         </button>
     )

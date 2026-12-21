@@ -20,17 +20,16 @@ export default function VervTabs({ lang }: { lang: Lang }) {
     const [activeTab, setActiveTab] = useState('evnt')
     const text = lang === 'en' ? { ...en, ...board_en } : { ...no, ...board_no }
 
-
     return (
         <div className='mb-8 800px:mb-20 tabs page-section--without-gaps'>
             <ul className='grid grid-cols-4 gap-2 p-2 450px:grid-cols-7 1200px:px-8'>
-                <TabNavItem title={<EvntkomLogo />} id='evnt' activeTab={activeTab} setActiveTab={setActiveTab}/>
-                <TabNavItem title={<TekkomLogo />} id='tek' activeTab={activeTab} setActiveTab={setActiveTab}/>
-                <TabNavItem title={<BedkomLogo />} id='bed' activeTab={activeTab} setActiveTab={setActiveTab}/>
-                <TabNavItem title={<CtfkomLogo />} id='ctf' activeTab={activeTab} setActiveTab={setActiveTab}/>
-                <TabNavItem title={<SatkomLogo />} id='sat' activeTab={activeTab} setActiveTab={setActiveTab}/>
-                <TabNavItem title={<PrLogo />} id='pr' activeTab={activeTab} setActiveTab={setActiveTab}/>
-                <TabNavItem title={<BarkomLogo />} id='bar' activeTab={activeTab} setActiveTab={setActiveTab}/>
+                <TabNavItem title={<EvntkomLogo />} id='evnt' activeTab={activeTab} setActiveTab={setActiveTab} />
+                <TabNavItem title={<TekkomLogo />} id='tek' activeTab={activeTab} setActiveTab={setActiveTab} />
+                <TabNavItem title={<BedkomLogo />} id='bed' activeTab={activeTab} setActiveTab={setActiveTab} />
+                <TabNavItem title={<CtfkomLogo />} id='ctf' activeTab={activeTab} setActiveTab={setActiveTab} />
+                <TabNavItem title={<SatkomLogo />} id='sat' activeTab={activeTab} setActiveTab={setActiveTab} />
+                <TabNavItem title={<PrLogo />} id='pr' activeTab={activeTab} setActiveTab={setActiveTab} />
+                <TabNavItem title={<BarkomLogo />} id='bar' activeTab={activeTab} setActiveTab={setActiveTab} />
             </ul>
             <TabContent id='evnt' activeTab={activeTab}>
                 <h3 className='heading-3 flex items-center gap-2'>
@@ -39,7 +38,7 @@ export default function VervTabs({ lang }: { lang: Lang }) {
                 <div className='grid grid-cols-1 gap-12 items-start 800px:grid-cols-[auto_11rem]'>
                     <div className='max-w-180'>
                         <p className='p-highlighted'>{text.committeeSection.evntkom.intro}</p>
-                        <p className='p-regular' dangerouslySetInnerHTML={{__html: text.committeeSection.evntkom.body}} />
+                        <p className='p-regular' dangerouslySetInnerHTML={{ __html: text.committeeSection.evntkom.body }} />
                     </div>
                     <LogChamp
                         img={`${config.url.portrait}/${data.evntkomLeader.img}`}
@@ -93,7 +92,7 @@ export default function VervTabs({ lang }: { lang: Lang }) {
                 <div className='grid grid-cols-1 gap-12 items-start 800px:grid-cols-[auto_11rem]'>
                     <div className='max-w-180'>
                         <p className='p-highlighted'>{text.committeeSection.ctfkom.intro}</p>
-                        <p className='p-regular' dangerouslySetInnerHTML={{__html: text.committeeSection.ctfkom.body}}/>
+                        <p className='p-regular' dangerouslySetInnerHTML={{ __html: text.committeeSection.ctfkom.body }} />
                     </div>
                     <LogChamp
                         img={`${config.url.portrait}/${data.ctfkomLeader.img}`}
@@ -110,7 +109,7 @@ export default function VervTabs({ lang }: { lang: Lang }) {
                 </h3>
                 <div className='grid grid-cols-1 gap-12 items-start 800px:grid-cols-[auto_11rem]'>
                     <div className='max-w-180'>
-                        <p className='p-highlighted' dangerouslySetInnerHTML={{__html: text.committeeSection.satkom.intro}} />
+                        <p className='p-highlighted' dangerouslySetInnerHTML={{ __html: text.committeeSection.satkom.intro }} />
                         <p className='p-regular'>{text.committeeSection.satkom.body}</p>
                     </div>
                     <LogChamp
@@ -128,7 +127,7 @@ export default function VervTabs({ lang }: { lang: Lang }) {
                 </h3>
                 <div className='grid grid-cols-1 gap-12 items-start 800px:grid-cols-[auto_11rem]'>
                     <div className='max-w-180'>
-                        <p className='p-highlighted' dangerouslySetInnerHTML={{__html: text.committeeSection.pr.intro}} />
+                        <p className='p-highlighted' dangerouslySetInnerHTML={{ __html: text.committeeSection.pr.intro }} />
                         <p className='p-regular'>{text.committeeSection.pr.body}</p>
                     </div>
                     <LogChamp
@@ -141,12 +140,10 @@ export default function VervTabs({ lang }: { lang: Lang }) {
                 </div>
             </TabContent>
             <TabContent id='bar' activeTab={activeTab}>
-                <h3 className='heading-3 flex items-center gap-2'>
-                    {text.committeeSection.barkom.title}
-                </h3>
+                <h3 className='heading-3 flex items-center gap-2'>{text.committeeSection.barkom.title}</h3>
                 <div className='grid grid-cols-1 gap-12 items-start 800px:grid-cols-[auto_11rem]'>
                     <div className='max-w-180'>
-                        <p className='p-highlighted' dangerouslySetInnerHTML={{__html: text.committeeSection.barkom.intro}} />
+                        <p className='p-highlighted' dangerouslySetInnerHTML={{ __html: text.committeeSection.barkom.intro }} />
                         <p className='p-regular'>{text.committeeSection.barkom.body}</p>
                     </div>
                     <LogChamp

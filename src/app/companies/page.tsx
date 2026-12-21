@@ -14,13 +14,12 @@ export default async function CompaniesPage() {
     return (
         <div className='page-container'>
             <div className='page-section--normal'>
-                <h1 className='heading-1 heading-1--top-left-corner'>
-                    {text.title}
-                </h1>
+                <h1 className='heading-1 heading-1--top-left-corner'>{text.title}</h1>
                 <section>
                     <p className='p-highlighted'>{text.intro}</p>
                 </section>
-                <div className='grid grid-cols-1 gap-y-4 max-w-180 mb-12
+                <div
+                    className='grid grid-cols-1 gap-y-4 max-w-180 mb-12
                     1000px:grid-cols-2 1000px:gap-x-16 1000px:gap-y-8
                     1000px:mb-20 1000px:max-w-none'
                 >
@@ -32,10 +31,7 @@ export default async function CompaniesPage() {
                         <p className='p-regular'>{text.bedpres.body}</p>
                         <p className='p-regular'>
                             {text.bedpres.footer1}
-                            <a
-                                className='link link--primary hover:underline'
-                                href='mailto:bedpres@login.no'
-                            >
+                            <a className='link link--primary hover:underline' href='mailto:bedpres@login.no'>
                                 bedpres@login.no
                             </a>
                             {text.bedpres.footer2}
@@ -49,10 +45,7 @@ export default async function CompaniesPage() {
                         <p className='p-regular'>{text.cyberdays.body}</p>
                         <p className='p-regular'>
                             {text.cyberdays.footer1}
-                            <a
-                                className='link link--primary hover:underline'
-                                href='mailto:cyberdagene@login.no'
-                            >
+                            <a className='link link--primary hover:underline' href='mailto:cyberdagene@login.no'>
                                 cyberdagene@login.no
                             </a>
                             {text.cyberdays.footer2}

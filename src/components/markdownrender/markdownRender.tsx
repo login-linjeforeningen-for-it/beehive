@@ -17,12 +17,12 @@ type ErrorMessageProps = {
     title: string
 }
 
-export default function MarkdownRender({MDstr}: {MDstr: string}) {
+export default function MarkdownRender({ MDstr }: { MDstr: string }) {
     return (
         <UibeeMarkdownRender
             MDstr={MDstr}
             components={{
-                a: ({href, children}) => <CustomLink href={href as unknown as number}>{children}</CustomLink>,
+                a: ({ href, children }) => <CustomLink href={href as unknown as number}>{children}</CustomLink>
             }}
         />
     )
@@ -39,12 +39,7 @@ function CustomLink({ href, children }: CustomLinkProps) {
     }
 
     return (
-        <Link
-            className='link link--primary hover:underline'
-            href={String(href)}
-            target='_blank'
-            rel='noopener noreferrer'
-        >
+        <Link className='link link--primary hover:underline' href={String(href)} target='_blank' rel='noopener noreferrer'>
             {children}
         </Link>
     )
@@ -56,29 +51,25 @@ function ErrorMessage({ err, title }: ErrorMessageProps) {
     }
 
     return (
-    // @ts-ignore
+        // @ts-ignore
         <Alert variant='danger'>
             {title}
-            <br/>
+            <br />
             {err.status && <p>Status: {err.status}</p>}
             {err.error && <p>Error: {err.error}</p>}
         </Alert>
     )
 }
 
-
 async function EventEmbed(id: number) {
     const event = await getEventRow(id)
     if (typeof event === 'string') {
-        <ErrorMessage err={event} title={'Error Fetching Event #' + id} />
+        ;<ErrorMessage err={event} title={'Error Fetching Event #' + id} />
     }
 
     return (
         <div className='my-4 w-full max-w-100 rounded-(--border-radius-large) border-[0.15rem] border-(--color-border-default)'>
-            {event
-                ? <EventItem event={event} variant='card' highlight={false} />
-                : <p>Event not found</p>
-            }
+            {event ? <EventItem event={event} variant='card' highlight={false} /> : <p>Event not found</p>}
         </div>
     )
 }
@@ -86,14 +77,11 @@ async function EventEmbed(id: number) {
 async function JobadEmbed(id: number) {
     const jobad = await getJobRow(id)
     if (typeof jobad === 'string') {
-        <ErrorMessage err={jobad} title={'Error Fetching Event #' + id} />
+        ;<ErrorMessage err={jobad} title={'Error Fetching Event #' + id} />
     }
     return (
         <div className='my-4 w-full max-w-100 rounded-(--border-radius-large) border-[0.15rem] border-(--color-border-default)'>
-            {jobad
-                ? <JobadCard jobad={jobad} disableTags={true} />
-                : <p>Job ad not found</p>
-            }
+            {jobad ? <JobadCard jobad={jobad} disableTags={true} /> : <p>Job ad not found</p>}
         </div>
     )
 }

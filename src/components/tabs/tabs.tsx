@@ -46,7 +46,8 @@ export function TabContent({ id, activeTab, children }: TabContentProps) {
     }
 
     return (
-        <div className='rounded-(--border-radius) bg-(--color-bg-surface)
+        <div
+            className='rounded-(--border-radius) bg-(--color-bg-surface)
             p-[.1rem_1rem_2rem_1rem] shadow-(--container-shadow)
             600px:p-[2rem_2rem_2rem_3rem] 800px:p-[2rem_3rem_3rem_3rem]
             1200px:m-[0_2rem] 1200px:p-[2rem_5rem_3rem_5rem]'

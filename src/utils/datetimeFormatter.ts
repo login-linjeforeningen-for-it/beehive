@@ -14,14 +14,13 @@ export function isTimeElapsed(dateTime: number, limit: number) {
     return elapsedTime > limit
 }
 
-
 // returns true if less than 7 days has passed
 export function isNew(dateTime: string) {
     // one week
     const difLim = 7 * 24 * 60 * 60 * 1000
     const dateNow = new Date().getTime()
 
-    return (dateNow - new Date(dateTime).getTime()) < difLim
+    return dateNow - new Date(dateTime).getTime() < difLim
 }
 
 // returns true if now is after start and before end
@@ -32,7 +31,6 @@ export function isOngoing(startDate: Date, endDate: Date) {
 
     return now >= start && now <= end
 }
-
 
 // returns int
 // if x days until, return: x
@@ -48,7 +46,6 @@ export function getOffsetDays(dateTime: Date) {
     return Math.round((dateTime.getTime() - now.getTime()) / oneDay)
 }
 
-
 // return example: "12:00"
 export function formatTimeHHMM(dateTime: Date) {
     const hours = dateTime.getHours()
@@ -57,7 +54,6 @@ export function formatTimeHHMM(dateTime: Date) {
     return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 }
 
-
 // return examples:
 // if less than an hour: "30 minutes ago"
 // if same day: "Today, 12:00"
@@ -65,7 +61,7 @@ export function formatTimeHHMM(dateTime: Date) {
 // if less than 6 days ago: "Sat, 12:00"
 // if current year: "15. sep, 12:00"
 // if more than a year diff year: "2020, 15. sep, 12:00"
-export function formatPublishedDate(dateTime: Date, lang='en') {
+export function formatPublishedDate(dateTime: Date, lang = 'en') {
     lang = normalizeLang(lang)
 
     const now = new Date()
@@ -124,15 +120,14 @@ export function formatPublishedDate(dateTime: Date, lang='en') {
     return `${dateTime.getFullYear()}, ${day}. ${month}, ${timeStr}`
 }
 
-
 // return example: "Man 15. sep, 15:00"
 // if more than a year dif: "2050, Man 15. sep, 15:00"
 // if deadline has pased: "Expired"
-export function formatDeadlineDate(dateTime: Date, lang='en') {
+export function formatDeadlineDate(dateTime: Date, lang = 'en') {
     lang = normalizeLang(lang)
 
     const now = new Date()
-    if(dateTime < now) {
+    if (dateTime < now) {
         return (lang === 'no' ? 'Utløpte: ' : 'Expired: ') + formatPublishedDate(dateTime, lang)
     }
 
@@ -148,9 +143,9 @@ export function formatDeadlineDate(dateTime: Date, lang='en') {
         no: ['I dag', 'I morgen']
     }
 
-    if(offsetDays === 0) return `${dayExpration[lang]![0]!}, ${timeStr}`
+    if (offsetDays === 0) return `${dayExpration[lang]![0]!}, ${timeStr}`
 
-    if(offsetDays === 1) return `${dayExpration[lang]![1]!}, ${timeStr}`
+    if (offsetDays === 1) return `${dayExpration[lang]![1]!}, ${timeStr}`
 
     const daysOfWeek: KeyStringArray = {
         en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -165,7 +160,7 @@ export function formatDeadlineDate(dateTime: Date, lang='en') {
     const oneYear = 365 * 24 * 60 * 60 * 1000
 
     // if less than a year dif display: "DoW, DoM. month and time"
-    if((Math.abs(now.getTime() - dateTime.getTime())) < oneYear) {
+    if (Math.abs(now.getTime() - dateTime.getTime()) < oneYear) {
         return `${dayOfWeek} ${dayOfMonth}. ${month}, ${timeStr}`
     }
 
@@ -173,7 +168,6 @@ export function formatDeadlineDate(dateTime: Date, lang='en') {
     const year = String(dateTime.getFullYear())
     return `${year}, ${dayOfMonth}. ${month}, ${timeStr}`
 }
-
 
 // return examples:
 // if it starts tomorrow: "Tomorrow"
@@ -184,7 +178,7 @@ export function formatDeadlineDate(dateTime: Date, lang='en') {
 // if past endDate: "x days since"
 // if else name of week: "Monday"
 // if dif year in the future: "3000"
-export function formatEventStatusDate(startDate: Date, endDate: Date, lang='no') {
+export function formatEventStatusDate(startDate: Date, endDate: Date, lang = 'no') {
     lang = normalizeLang(lang)
     const now = new Date()
 
@@ -194,8 +188,8 @@ export function formatEventStatusDate(startDate: Date, endDate: Date, lang='no')
     if (startDate.getFullYear() < now.getFullYear()) return startDate.getFullYear()
 
     const daysOfWeek: KeyStringArray = {
-        en: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-        no: ['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag']
+        en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        no: ['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag']
     }
     const dayExpration: KeyStringArray = {
         en: ['Today', 'Tomorrow', 'Yesterday', ' days ago'],
@@ -220,10 +214,9 @@ export function formatEventStatusDate(startDate: Date, endDate: Date, lang='no')
     return daysOfWeek[lang]![startDate.getDay()]!
 }
 
-
 // return example: "Mon, 12:00"
 // if more than a year dif: "2020, Mon, 12:00"
-export function formatEventStartDate(dateTime: Date, lang='en') {
+export function formatEventStartDate(dateTime: Date, lang = 'en') {
     lang = normalizeLang(lang)
     const now = new Date()
     const hours = dateTime.getHours()
@@ -238,15 +231,13 @@ export function formatEventStartDate(dateTime: Date, lang='en') {
     const dayOfWeek = daysOfWeek[lang][dateTime.getDay()]
     const oneYear = 365 * 24 * 60 * 60 * 1000
 
-    if((Math.abs(now.getTime() - dateTime.getTime())) < oneYear) {
+    if (Math.abs(now.getTime() - dateTime.getTime()) < oneYear) {
         return `${dayOfWeek}, ${timeStr}`
     }
 
     const year = String(dateTime.getFullYear())
     return `${year}, ${dayOfWeek}, ${timeStr}`
 }
-
-
 
 // ------- checlist of the datetime utilitys we need -------
 

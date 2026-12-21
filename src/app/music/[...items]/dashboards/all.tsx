@@ -15,11 +15,11 @@ async function fetcher(url: string) {
     return data
 }
 
-export default function MusicDashboardAll({ initialData, lang }: { initialData: Music, lang: Lang }) {
-    const text = (lang === 'no' ? no : en)
+export default function MusicDashboardAll({ initialData, lang }: { initialData: Music; lang: Lang }) {
+    const text = lang === 'no' ? no : en
     const { data }: { data: Music } = useSWR('/api/music', fetcher, {
         refreshInterval: 5000,
-        fallbackData: initialData,
+        fallbackData: initialData
     })
 
     useEffect(() => {
@@ -37,10 +37,10 @@ export default function MusicDashboardAll({ initialData, lang }: { initialData: 
                 <TileMap
                     text={text.mostx.most_liked_albums}
                     items={data.mostLikedAlbums}
-                    getImageHash={a => a.image}
-                    getTitle={a => a.album}
-                    getFirstLine={a => a.artist}
-                    getCountWithIcons={a => ({
+                    getImageHash={(a) => a.image}
+                    getTitle={(a) => a.album}
+                    getFirstLine={(a) => a.artist}
+                    getCountWithIcons={(a) => ({
                         likeRatio: Math.round(a.like_ratio * 100),
                         totalListens: a.total_listens,
                         totalSkips: a.total_skips
@@ -53,10 +53,10 @@ export default function MusicDashboardAll({ initialData, lang }: { initialData: 
                 <TileMap
                     text={text.mostx.most_liked_artists}
                     items={data.mostLikedArtists}
-                    getImageHash={a => a.image}
-                    getTitle={a => a.artist}
-                    getFirstLine={a => a.artist}
-                    getCountWithIcons={a => ({
+                    getImageHash={(a) => a.image}
+                    getTitle={(a) => a.artist}
+                    getFirstLine={(a) => a.artist}
+                    getCountWithIcons={(a) => ({
                         likeRatio: Math.round(a.like_ratio * 100),
                         totalListens: a.total_listens,
                         totalSkips: a.total_skips
@@ -69,10 +69,10 @@ export default function MusicDashboardAll({ initialData, lang }: { initialData: 
                 <TileMap
                     text={text.mostx.most_liked_songs}
                     items={data.mostLikedSongs}
-                    getImageHash={a => a.image}
-                    getTitle={a => a.song}
-                    getFirstLine={a => a.artist}
-                    getCountWithIcons={a => ({
+                    getImageHash={(a) => a.image}
+                    getTitle={(a) => a.song}
+                    getFirstLine={(a) => a.artist}
+                    getCountWithIcons={(a) => ({
                         likeRatio: Math.round(a.like_ratio * 100),
                         totalListens: a.listens,
                         totalSkips: a.skips

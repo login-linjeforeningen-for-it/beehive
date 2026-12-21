@@ -43,11 +43,11 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_liked_albums}
                 items={mostLikedAlbums}
-                getImageHash={a => a.image}
-                getUrl={a => `${config.url.spotifyAlbum}/${a.album_id}`}
-                getTitle={a => a.album}
-                getFirstLine={a => a.artist}
-                getCountWithIcons={a => ({
+                getImageHash={(a) => a.image}
+                getUrl={(a) => `${config.url.spotifyAlbum}/${a.album_id}`}
+                getTitle={(a) => a.album}
+                getFirstLine={(a) => a.artist}
+                getCountWithIcons={(a) => ({
                     likeRatio: Math.round(a.like_ratio * 100),
                     totalListens: a.total_listens,
                     totalSkips: a.total_skips
@@ -60,11 +60,11 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_skipped_albums}
                 items={mostSkippedAlbums}
-                getImageHash={a => a.top_song_image}
-                getUrl={a => `${config.url.spotifyAlbum}/${a.album_id}`}
-                getTitle={a => a.album}
-                getFirstLine={a => a.artist}
-                getCount={a => a.skips}
+                getImageHash={(a) => a.top_song_image}
+                getUrl={(a) => `${config.url.spotifyAlbum}/${a.album_id}`}
+                getTitle={(a) => a.album}
+                getFirstLine={(a) => a.artist}
+                getCount={(a) => a.skips}
                 dropdown={true}
                 open={openOne}
                 setOpen={setOpenOne}
@@ -74,10 +74,10 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_liked_artists}
                 items={mostLikedArtists}
-                getImageHash={a => a.image}
-                getUrl={a => `${config.url.spotifyArtist}/${a.artist_id}`}
-                getTitle={a => a.artist}
-                getCountWithIcons={a => ({
+                getImageHash={(a) => a.image}
+                getUrl={(a) => `${config.url.spotifyArtist}/${a.artist_id}`}
+                getTitle={(a) => a.artist}
+                getCountWithIcons={(a) => ({
                     likeRatio: Math.round(a.like_ratio * 100),
                     totalListens: a.total_listens,
                     totalSkips: a.total_skips
@@ -90,12 +90,12 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_skipped_artists}
                 items={mostSkippedArtists}
-                getImageHash={a => a.image}
-                getUrl={a => `${config.url.spotifyArtist}/${a.artist_id}`}
-                getTitle={a => a.artist}
-                getFirstLine={a => a.album}
-                getSecondLine={a => a.top_song}
-                getCount={a => a.skips}
+                getImageHash={(a) => a.image}
+                getUrl={(a) => `${config.url.spotifyArtist}/${a.artist_id}`}
+                getTitle={(a) => a.artist}
+                getFirstLine={(a) => a.album}
+                getSecondLine={(a) => a.top_song}
+                getCount={(a) => a.skips}
                 dropdown={true}
                 open={openTwo}
                 setOpen={setOpenTwo}
@@ -105,11 +105,11 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_liked_songs}
                 items={mostLikedSongs}
-                getImageHash={s => s.image}
-                getUrl={s => `${config.url.spotify}${s.song_id}`}
-                getTitle={s => s.song}
-                getFirstLine={s => s.artist}
-                getCountWithIcons={s => ({
+                getImageHash={(s) => s.image}
+                getUrl={(s) => `${config.url.spotify}${s.song_id}`}
+                getTitle={(s) => s.song}
+                getFirstLine={(s) => s.artist}
+                getCountWithIcons={(s) => ({
                     likeRatio: Math.round(s.like_ratio * 100),
                     totalListens: s.listens,
                     totalSkips: s.skips
@@ -122,12 +122,12 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_skipped_songs}
                 items={mostSkippedSongs}
-                getImageHash={s => s.image}
-                getUrl={s => `${config.url.spotify}${s.song_id}`}
-                getTitle={s => s.song}
-                getFirstLine={s => s.album}
-                getSecondLine={s => s.artist}
-                getCount={s => s.skips}
+                getImageHash={(s) => s.image}
+                getUrl={(s) => `${config.url.spotify}${s.song_id}`}
+                getTitle={(s) => s.song}
+                getFirstLine={(s) => s.album}
+                getSecondLine={(s) => s.artist}
+                getCount={(s) => s.skips}
                 dropdown={true}
                 open={openThree}
                 setOpen={setOpenThree}
@@ -137,11 +137,11 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_liked_episodes}
                 items={mostLikedEpisodes}
-                getImageHash={e => e.image}
-                getUrl={e => `${config.url.spotifyEpisode}/${e.id}`}
-                getTitle={e => e.name}
-                getFirstLine={e => e.show}
-                getCountWithIcons={e => ({
+                getImageHash={(e) => e.image}
+                getUrl={(e) => `${config.url.spotifyEpisode}/${e.id}`}
+                getTitle={(e) => e.name}
+                getFirstLine={(e) => e.show}
+                getCountWithIcons={(e) => ({
                     likeRatio: Math.round(e.like_ratio * 100),
                     totalListens: e.listens,
                     totalSkips: e.skips
@@ -154,11 +154,11 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_skipped_episodes}
                 items={mostSkippedEpisodes}
-                getImageHash={e => e.image}
-                getUrl={e => `${config.url.spotifyEpisode}/${e.id}`}
-                getTitle={e => e.name}
-                getFirstLine={e => e.show}
-                getCount={e => e.skips}
+                getImageHash={(e) => e.image}
+                getUrl={(e) => `${config.url.spotifyEpisode}/${e.id}`}
+                getTitle={(e) => e.name}
+                getFirstLine={(e) => e.show}
+                getCount={(e) => e.skips}
                 dropdown={true}
                 open={openFour}
                 setOpen={setOpenFour}
@@ -168,12 +168,12 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_inspired_songs}
                 items={mostInspiredSongs}
-                getImageHash={s => s.image}
-                getUrl={s => `${config.url.spotify}${s.song_id}`}
-                getTitle={s => s.song}
-                getFirstLine={s => s.album}
-                getSecondLine={s => s.artist}
-                getCount={s => s.inspired}
+                getImageHash={(s) => s.image}
+                getUrl={(s) => `${config.url.spotify}${s.song_id}`}
+                getTitle={(s) => s.song}
+                getFirstLine={(s) => s.album}
+                getSecondLine={(s) => s.artist}
+                getCount={(s) => s.inspired}
                 dropdown={true}
                 open={openFive}
                 setOpen={setOpenFive}
@@ -183,11 +183,11 @@ export default function MostX({
             <TileMap
                 text={text.mostx.most_inspired_episodes}
                 items={mostInspiredEpisodes}
-                getImageHash={e => e.image}
-                getUrl={e => `${config.url.spotifyEpisode}/${e.id}`}
-                getTitle={e => e.name}
-                getFirstLine={e => e.show}
-                getCount={e => e.inspired}
+                getImageHash={(e) => e.image}
+                getUrl={(e) => `${config.url.spotifyEpisode}/${e.id}`}
+                getTitle={(e) => e.name}
+                getFirstLine={(e) => e.show}
+                getCount={(e) => e.inspired}
                 dropdown={true}
                 open={openFive}
                 setOpen={setOpenFive}

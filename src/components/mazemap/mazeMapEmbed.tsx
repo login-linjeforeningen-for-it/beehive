@@ -61,7 +61,7 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
             campuses: 1,
             center: {
                 lng: 10.683431,
-                lat: 60.790439,
+                lat: 60.790439
             },
             zLevel: 1,
             zoom: 17,
@@ -75,7 +75,7 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
             touchZoomRotate: false,
             touchPitch: false,
             pitchWithRotate: false,
-            style: isDarkMode === true ? 'mapbox://styles/mapbox/dark-v11' : 'mapbox://styles/mapbox/light-v11',
+            style: isDarkMode === true ? 'mapbox://styles/mapbox/dark-v11' : 'mapbox://styles/mapbox/light-v11'
         })
 
         embeddedMazemap.on('styleimagemissing', (event: { id: string }) => {
@@ -86,7 +86,7 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
             embeddedMazemap.addImage(event.id, {
                 width: 1,
                 height: 1,
-                data: new Uint8Array([0, 0, 0, 0]),
+                data: new Uint8Array([0, 0, 0, 0])
             })
         })
 
@@ -98,7 +98,7 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
                 showOutline: true,
                 showFill: true,
                 outlineColor: '#fd8738',
-                fillColor: '#d95d0a',
+                fillColor: '#d95d0a'
             })
 
             // Fetching via Data API
@@ -112,12 +112,12 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
 
                 embeddedMazemap.jumpTo({
                     center: lngLat,
-                    zoom: 17,
+                    zoom: 17
                 })
                 // zoom animation on loading, by increesing the zoom
                 embeddedMazemap.flyTo({
                     zoom: 18,
-                    speed: 0.5,
+                    speed: 0.5
                 })
 
                 // if poi is the lounge, set custom name
@@ -137,7 +137,7 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
             <>
                 <div
                     style={{
-                        height: props.height || defualtHeight,
+                        height: props.height || defualtHeight
                     }}
                 />
             </>
@@ -172,10 +172,7 @@ export default function MazeMapEmbed({ poi, ...props }: any) {
                 </div>
             ) : (
                 <div className='relative' style={{ height: props.height || defualtHeight }}>
-                    <div
-                        id='mazemap'
-                        className='w-full h-full rounded-lg block border-[.2rem] border-(--color-border-default) mx-auto'
-                    >
+                    <div id='mazemap' className='w-full h-full rounded-lg block border-[.2rem] border-(--color-border-default) mx-auto'>
                         <a
                             href={'https://use.mazemap.com/#v=1&sharepoitype=poi&campusid=1&sharepoi=' + poi}
                             rel='noreferrer noopener'

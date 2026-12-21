@@ -14,11 +14,11 @@ import { Clock, Music } from './pageClient'
 export const metadata: Metadata = {
     robots: {
         index: false,
-        follow: false,
-    },
+        follow: false
+    }
 }
 
-function Column({ title, children }: { title: string, children: ReactNode }) {
+function Column({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className='flex min-h-0 flex-col'>
             <h2 className='py-2 text-2xl font-normal'>{title}</h2>
@@ -34,27 +34,36 @@ export default async function TV() {
         getEvents({ orderBy: 'time_start', limit: 8 }),
         getJobs(null, null, null, null, 6, 0),
         getSafeActivity(),
-        getWeather(),
+        getWeather()
     ])
     const now = Date.now()
-    const events = typeof eventsResponse === 'string' || !Array.isArray(eventsResponse.events)
-        ? []
-        : eventsResponse.events.filter(event => new Date(event.time_end).getTime() > now)
+    const events =
+        typeof eventsResponse === 'string' || !Array.isArray(eventsResponse.events)
+            ? []
+            : eventsResponse.events.filter((event) => new Date(event.time_end).getTime() > now)
     const jobs = typeof jobsResponse === 'string' || !Array.isArray(jobsResponse.jobs) ? [] : jobsResponse.jobs
 
     const columns = [
         <Column key='events' title={text.eventsPreview.title}>
-            {events.map(event => (
-                <li key={event.id}><EventListItem event={event} variant='list-item' highlight={event.highlight} /></li>
+            {events.map((event) => (
+                <li key={event.id}>
+                    <EventListItem event={event} variant='list-item' highlight={event.highlight} />
+                </li>
             ))}
         </Column>,
         <Column key='jobs' title={text.jobadsPreview.title}>
-            {jobs.map(job => <li key={job.id} className='mb-2'><JobadsListItem jobad={job} /></li>)}
+            {jobs.map((job) => (
+                <li key={job.id} className='mb-2'>
+                    <JobadsListItem jobad={job} />
+                </li>
+            ))}
             {!jobs.length && (
                 <li className='grid grid-cols-[auto_1fr] items-center gap-x-8 rounded-(--border-radius) bg-(--color-bg-body) p-4'>
                     <div
-                        className={'flex aspect-5/2 h-20 items-center justify-center rounded-(--border-radius) '
-                            + 'bg-(--color-border-default) text-3xl font-bold'}
+                        className={
+                            'flex aspect-5/2 h-20 items-center justify-center rounded-(--border-radius) ' +
+                            'bg-(--color-border-default) text-3xl font-bold'
+                        }
                     >
                         NAV
                     </div>
@@ -81,7 +90,7 @@ export default async function TV() {
             <Clock lang={lang} />
             <Weather weather={weather} lang={lang} />
             <Music initialData={music} lang={lang} />
-        </section>,
+        </section>
     ]
     // OLED burn-in: rotate the columns one slot per day (UTC) so the static headings and clock move around
     const shift = Math.floor(now / 86_400_000) % columns.length
@@ -112,24 +121,37 @@ export default async function TV() {
     )
 }
 
-function WeatherIcon({ symbol, className }: { symbol: string, className: string }) {
+function WeatherIcon({ symbol, className }: { symbol: string; className: string }) {
     const night = symbol.includes('night')
-    const Icon = symbol.includes('thunder') ? CloudLightning
-        : symbol.includes('snow') || symbol.includes('sleet') ? CloudSnow
-            : symbol.includes('rain') ? CloudRain
-                : symbol.includes('fog') ? CloudFog
-                    : symbol.includes('cloudy') && !symbol.includes('partly') ? Cloud
-                        : symbol.includes('partly') || symbol.includes('fair') ? (night ? CloudMoon : CloudSun)
-                            : night ? Moon : Sun
+    const Icon = symbol.includes('thunder')
+        ? CloudLightning
+        : symbol.includes('snow') || symbol.includes('sleet')
+          ? CloudSnow
+          : symbol.includes('rain')
+            ? CloudRain
+            : symbol.includes('fog')
+              ? CloudFog
+              : symbol.includes('cloudy') && !symbol.includes('partly')
+                ? Cloud
+                : symbol.includes('partly') || symbol.includes('fair')
+                  ? night
+                      ? CloudMoon
+                      : CloudSun
+                  : night
+                    ? Moon
+                    : Sun
     return <Icon className={className} />
 }
 
-function Weather({ weather, lang }: { weather: Weather[], lang: Lang }) {
+function Weather({ weather, lang }: { weather: Weather[]; lang: Lang }) {
     if (!weather.length) return null
     const [current, ...later] = weather
-    const hour = (time: string) => new Date(time).toLocaleTimeString(lang === 'no' ? 'nb-NO' : 'en-GB', {
-        hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo'
-    })
+    const hour = (time: string) =>
+        new Date(time).toLocaleTimeString(lang === 'no' ? 'nb-NO' : 'en-GB', {
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'Europe/Oslo'
+        })
 
     return (
         <div className='flex items-center justify-center gap-8'>
@@ -138,7 +160,7 @@ function Weather({ weather, lang }: { weather: Weather[], lang: Lang }) {
                 <span className='text-5xl font-semibold'>{Math.round(current.temperature)}°</span>
             </div>
             <ul className='flex list-none gap-5 text-(--color-text-regular)'>
-                {later.slice(0, 5).map(entry => (
+                {later.slice(0, 5).map((entry) => (
                     <li key={entry.time} className='flex flex-col items-center gap-1'>
                         <span className='text-sm'>{hour(entry.time)}</span>
                         <WeatherIcon symbol={entry.symbol} className='size-6' />

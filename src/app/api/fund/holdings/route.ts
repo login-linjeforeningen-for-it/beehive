@@ -62,9 +62,7 @@ const HOLDINGS: Holding[] = (() => {
 async function fetchYahooQuotes(symbols: string[]): Promise<YahooQuote[]> {
     if (symbols.length === 0) return []
 
-    const quotes = await Promise.allSettled(
-        symbols.map((symbol) => yahooFinance.quote(symbol))
-    )
+    const quotes = await Promise.allSettled(symbols.map((symbol) => yahooFinance.quote(symbol)))
 
     const successfulQuotes: YahooQuote[] = []
 
@@ -96,15 +94,20 @@ async function calculateTotalHoldingsValue(baseCurrency: string) {
         }
     }
 
-    const currenciesToResolve = [...new Set(HOLDINGS.map((holding) => holding.currency ||
-        quoteBySymbol.get(holding.symbol)?.currency || baseCurrency).filter((currency) => currency !== baseCurrency))]
+    const currenciesToResolve = [
+        ...new Set(
+            HOLDINGS.map((holding) => holding.currency || quoteBySymbol.get(holding.symbol)?.currency || baseCurrency).filter(
+                (currency) => currency !== baseCurrency
+            )
+        )
+    ]
     const fxRates = await fetchFxRatesToBase(currenciesToResolve, baseCurrency)
 
     const holdings = HOLDINGS.map((holding) => {
         const quote = quoteBySymbol.get(holding.symbol)
         const price = typeof quote?.regularMarketPrice === 'number' ? quote.regularMarketPrice : 0
         const currency = holding.currency || quote?.currency || baseCurrency
-        const fxRate = currency === baseCurrency ? 1 : (fxRates.get(currency) || 0)
+        const fxRate = currency === baseCurrency ? 1 : fxRates.get(currency) || 0
 
         return {
             symbol: holding.symbol,

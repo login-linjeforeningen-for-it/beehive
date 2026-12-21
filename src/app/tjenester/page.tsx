@@ -12,7 +12,7 @@ import {
     LayoutDashboard,
     Lock,
     MessageSquare,
-    Server,
+    Server
 } from 'lucide-react'
 import config from '@config'
 
@@ -40,7 +40,7 @@ const groups: Group[] = [
                 url: 'https://wiki.login.no',
                 icon: <BookOpen className='size-4.5' />,
                 external: true,
-                host: 'wiki.login.no',
+                host: 'wiki.login.no'
             },
             {
                 name: 'Studentbee',
@@ -48,9 +48,9 @@ const groups: Group[] = [
                 url: config.url.studentbee,
                 icon: <GraduationCap className='size-4.5' />,
                 external: true,
-                host: 'studentbee.login.no',
-            },
-        ],
+                host: 'studentbee.login.no'
+            }
+        ]
     },
     {
         label: 'Verktøy',
@@ -61,7 +61,7 @@ const groups: Group[] = [
                 url: config.url.forms,
                 icon: <ClipboardList className='size-4.5' />,
                 external: true,
-                host: 'forms.login.no',
+                host: 'forms.login.no'
             },
             {
                 name: 'Konto',
@@ -69,7 +69,7 @@ const groups: Group[] = [
                 url: 'https://authentik.login.no',
                 icon: <KeyRound className='size-4.5' />,
                 external: true,
-                host: 'authentik.login.no',
+                host: 'authentik.login.no'
             },
             {
                 name: 'Zammad',
@@ -77,9 +77,9 @@ const groups: Group[] = [
                 url: 'https://zammad.login.no',
                 icon: <MessageSquare className='size-4.5' />,
                 external: true,
-                host: 'zammad.login.no',
-            },
-        ],
+                host: 'zammad.login.no'
+            }
+        ]
     },
     {
         label: 'Administrasjon',
@@ -90,7 +90,7 @@ const groups: Group[] = [
                 url: config.url.queenbee,
                 icon: <LayoutDashboard className='size-4.5' />,
                 external: true,
-                host: 'queenbee.login.no',
+                host: 'queenbee.login.no'
             },
             {
                 name: 'Git',
@@ -98,7 +98,7 @@ const groups: Group[] = [
                 url: config.url.git,
                 icon: <Code2 className='size-4.5' />,
                 external: true,
-                host: 'git.login.no',
+                host: 'git.login.no'
             },
             {
                 name: 'GitHub',
@@ -106,7 +106,7 @@ const groups: Group[] = [
                 url: config.url.github,
                 icon: <GitBranch className='size-4.5' />,
                 external: true,
-                host: 'github.com/login-linjeforeningen-for-it',
+                host: 'github.com/login-linjeforeningen-for-it'
             },
             {
                 name: 'Vault',
@@ -114,9 +114,9 @@ const groups: Group[] = [
                 url: 'https://vault.login.no',
                 icon: <Lock className='size-4.5' />,
                 external: true,
-                host: 'vault.login.no',
-            },
-        ],
+                host: 'vault.login.no'
+            }
+        ]
     },
     {
         label: 'Infrastruktur',
@@ -127,7 +127,7 @@ const groups: Group[] = [
                 url: 'https://pve.login.no',
                 icon: <Server className='size-4.5' />,
                 external: true,
-                host: 'pve.login.no',
+                host: 'pve.login.no'
             },
             {
                 name: 'TrueNAS',
@@ -135,7 +135,7 @@ const groups: Group[] = [
                 url: 'https://truenas.login.no',
                 icon: <HardDrive className='size-4.5' />,
                 external: true,
-                host: 'truenas.login.no',
+                host: 'truenas.login.no'
             },
             {
                 name: 'Pelican',
@@ -143,10 +143,10 @@ const groups: Group[] = [
                 url: 'https://pelican.login.no',
                 icon: <Gamepad2 className='size-4.5' />,
                 external: true,
-                host: 'pelican.login.no',
-            },
-        ],
-    },
+                host: 'pelican.login.no'
+            }
+        ]
+    }
 ]
 
 export default function TjenesterPage() {
@@ -154,9 +154,7 @@ export default function TjenesterPage() {
         <div className='page-container min-h-[calc(100vh-var(--h-topbar))]'>
             <div className='page-section--normal flex flex-col pb-16'>
                 <h1 className='heading-1 heading-1--top-left-corner'>Tjenester</h1>
-                <p className='p-highlighted'>
-                    Plattformer og verktøy driftet av Login.
-                </p>
+                <p className='p-highlighted'>Plattformer og verktøy driftet av Login.</p>
 
                 {groups.map((group) => (
                     <div key={group.label}>
@@ -179,9 +177,10 @@ export default function TjenesterPage() {
 }
 
 function ServiceCard({ name, description, url, icon, external, host }: Service) {
-    const className = 'group flex items-start gap-4 rounded-(--border-radius-large) p-4 '
-        + 'bg-(--color-bg-surface) border border-(--color-border-default) '
-        + 'hover:border-(--color-border-light) transition-colors duration-150'
+    const className =
+        'group flex items-start gap-4 rounded-(--border-radius-large) p-4 ' +
+        'bg-(--color-bg-surface) border border-(--color-border-default) ' +
+        'hover:border-(--color-border-light) transition-colors duration-150'
 
     const content = (
         <>
@@ -189,7 +188,7 @@ function ServiceCard({ name, description, url, icon, external, host }: Service) 
                 className='flex size-9 shrink-0 items-center justify-center rounded-(--border-radius)'
                 style={{
                     background: 'color-mix(in srgb, var(--color-primary) 12%, transparent)',
-                    color: 'var(--color-primary)',
+                    color: 'var(--color-primary)'
                 }}
             >
                 {icon}
@@ -214,5 +213,9 @@ function ServiceCard({ name, description, url, icon, external, host }: Service) 
         )
     }
 
-    return <Link href={url} className={className}>{content}</Link>
+    return (
+        <Link href={url} className={className}>
+            {content}
+        </Link>
+    )
 }

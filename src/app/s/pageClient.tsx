@@ -39,18 +39,25 @@ export default function SearchAnimationPage({ preferredEngine }: { preferredEngi
 
     function engineName(value: EngineKey, content: typeof no) {
         switch (value) {
-            case 'duckduckgo': return content.entry.engines.duckduckgo
-            case 'brave': return content.entry.engines.brave
-            case 'google': return content.entry.engines.google
+            case 'duckduckgo':
+                return content.entry.engines.duckduckgo
+            case 'brave':
+                return content.entry.engines.brave
+            case 'google':
+                return content.entry.engines.google
         }
     }
 
     function stageLabel(currentStage: PlaybackStage) {
         switch (currentStage) {
-            case 'typing': return text.entry.playback.typing
-            case 'submitting': return text.entry.playback.submitting
-            case 'redirecting': return `${text.entry.playback.redirecting} ${engineName(engine, text)}`
-            default: return text.entry.playback.idle
+            case 'typing':
+                return text.entry.playback.typing
+            case 'submitting':
+                return text.entry.playback.submitting
+            case 'redirecting':
+                return `${text.entry.playback.redirecting} ${engineName(engine, text)}`
+            default:
+                return text.entry.playback.idle
         }
     }
 
@@ -167,14 +174,8 @@ export default function SearchAnimationPage({ preferredEngine }: { preferredEngi
                                     bg-(--color-bg-surface) px-4 py-3 600px:px-8'
                             >
                                 <div className='flex items-center gap-3'>
-                                    <svg
-                                        aria-hidden='true'
-                                        viewBox='0 0 24 24'
-                                        className='h-5 w-5 shrink-0 fill-(--color-text-discreet)'
-                                    >
-                                        <path
-                                            d='M10 2a8 8 0 1 1-5.29 14l-2.85 2.85a1 1 0 0 1-1.41-1.41L3.3 14.6A8 8 0 0 1 10 2Z'
-                                        />
+                                    <svg aria-hidden='true' viewBox='0 0 24 24' className='h-5 w-5 shrink-0 fill-(--color-text-discreet)'>
+                                        <path d='M10 2a8 8 0 1 1-5.29 14l-2.85 2.85a1 1 0 0 1-1.41-1.41L3.3 14.6A8 8 0 0 1 10 2Z' />
                                         <path d='M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z' />
                                     </svg>
                                     <p
@@ -190,21 +191,21 @@ export default function SearchAnimationPage({ preferredEngine }: { preferredEngi
                                                 bg-(--color-primary) animate-pulse'
                                         />
                                     </p>
-                                    {engineName(engine, text) && <span
-                                        className='rounded-full border border-(--color-border-default)
+                                    {engineName(engine, text) && (
+                                        <span
+                                            className='rounded-full border border-(--color-border-default)
                                             bg-(--color-bg-body) px-3 py-1 text-xs font-semibold
                                             uppercase tracking-widest text-(--color-text-discreet) shrink-0'
-                                    >
-                                        {engineName(engine, text)}
-                                    </span>}
+                                        >
+                                            {engineName(engine, text)}
+                                        </span>
+                                    )}
                                 </div>
                             </div>
 
                             <div className='mx-auto flex items-center gap-2'>
                                 <span className='h-2 w-2 rounded-full bg-(--color-primary) animate-pulse' />
-                                <p className='text-center text-base font-semibold text-(--color-text-main)'>
-                                    {stageLabel(stage)}
-                                </p>
+                                <p className='text-center text-base font-semibold text-(--color-text-main)'>{stageLabel(stage)}</p>
                             </div>
 
                             <div className='mx-auto grid w-full max-w-5xl gap-3 1000px:grid-cols-2'>

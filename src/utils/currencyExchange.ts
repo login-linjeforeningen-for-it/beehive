@@ -34,7 +34,7 @@ export async function fetchFxRateToBase(currency: string, baseCurrency: string) 
         throw new Error(`Failed to fetch FX rate for ${normalizedCurrency} to ${normalizedBaseCurrency}`)
     }
 
-    const payload = await response.json() as { rates?: Record<string, number> }
+    const payload = (await response.json()) as { rates?: Record<string, number> }
     const rate = payload.rates?.[normalizedBaseCurrency]
 
     if (typeof rate !== 'number') {
@@ -80,7 +80,7 @@ export async function fetchFxHistoricalSeries(currency: string, period1: Date, p
         throw new Error(`Failed to fetch FX history for ${normalizedCurrency} to ${normalizedBaseCurrency}`)
     }
 
-    const payload = await response.json() as {
+    const payload = (await response.json()) as {
         rates?: Record<string, Record<string, number>>
     }
 

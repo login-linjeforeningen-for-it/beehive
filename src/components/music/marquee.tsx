@@ -28,19 +28,17 @@ export default function Marquee({ text, className = '', innerClassName = '' }: M
     }
 
     return (
-        <div
-            ref={containerRef}
-            className={`relative overflow-hidden whitespace-nowrap ${className}`}
-            style={{ width: '100%' }}
-        >
+        <div ref={containerRef} className={`relative overflow-hidden whitespace-nowrap ${className}`} style={{ width: '100%' }}>
             <div
                 ref={textRef}
                 className={`${shouldScroll ? 'inline-block align-top animate-[marquee_12s_linear_infinite]' : ''} ${innerClassName}`}
-                style={{
-                    display: 'block',
-                    '--scroll-distance': `${scrollDistance}px`,
-                    '--duration': `${duration}s`
-                } as React.CSSProperties}
+                style={
+                    {
+                        display: 'block',
+                        '--scroll-distance': `${scrollDistance}px`,
+                        '--duration': `${duration}s`
+                    } as React.CSSProperties
+                }
             >
                 {text}
             </div>

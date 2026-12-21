@@ -69,7 +69,7 @@ function getLabelKey(key: string) {
 
         return {
             no: label,
-            en: label,
+            en: label
         }
     }
 }
@@ -77,7 +77,7 @@ function getLabelKey(key: string) {
 function getJobTypeLabel(value: FilterSourceValue) {
     return {
         no: String(value.name_no ?? ''),
-        en: String(value.name_en ?? value.name_no ?? ''),
+        en: String(value.name_en ?? value.name_no ?? '')
     }
 }
 
@@ -88,7 +88,7 @@ async function getJobTypeFilters() {
 
         const label = {
             en: 'Type',
-            no: 'Type',
+            no: 'Type'
         }
 
         return prepFilter(jobTypeFilterData, 'jobtypes', label, 'id', getJobTypeLabel, 'total_count', 'check')
@@ -105,7 +105,7 @@ async function getCityFilters() {
 
         const label = {
             en: 'Cities',
-            no: 'Byer',
+            no: 'Byer'
         }
 
         return prepFilter(jobCityFilterData, 'cities', label, 'name', getLabelKey('name'), 'count', 'tag')
@@ -122,7 +122,7 @@ async function getSkillFilters() {
 
         const label = {
             en: 'Skills',
-            no: 'Ferdigheter',
+            no: 'Ferdigheter'
         }
 
         return prepFilter(jobSkillFilterData, 'skills', label, 'name', getLabelKey('name'), 'count', 'tag')

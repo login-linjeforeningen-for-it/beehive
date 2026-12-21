@@ -6,8 +6,8 @@ import { normalizeLang } from '@utils/lang'
 export const metadata: Metadata = {
     robots: {
         index: false,
-        follow: false,
-    },
+        follow: false
+    }
 }
 import MusicDashboardCurrent from './dashboards/current'
 import MusicDashboardAll from './dashboards/all'

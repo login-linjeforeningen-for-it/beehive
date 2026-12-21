@@ -9,13 +9,13 @@ export async function GET(request: NextRequest) {
         req: request,
         authURL: config.authentik.auth,
         clientID: config.authentik.clientId,
-        redirectPath: config.authPath.callback,
+        redirectPath: config.authPath.callback
     })
 
     if (redirect && new URL(redirect, request.url).origin === request.nextUrl.origin && response instanceof NextResponse) {
         response.cookies.set('redirect_after_login', redirect, {
             path: '/',
-            sameSite: 'lax',
+            sameSite: 'lax'
         })
     }
 

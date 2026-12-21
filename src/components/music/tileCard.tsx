@@ -49,16 +49,15 @@ export default function TileCard({
 }: TileCardProps) {
     const src = discord
         ? `${config.url.discordAvatars}/${user_id}/${imageHash}?size=1024`
-        : image ? image : `${config.url.spotifyImage}/${imageHash}`
-    const fallbackSrc = discord && user_id
-        ? `https://cdn.discordapp.com/embed/avatars/${discordDefaultAvatar(user_id)}.png`
-        : '/img/music-placeholder.svg'
+        : image
+          ? image
+          : `${config.url.spotifyImage}/${imageHash}`
+    const fallbackSrc =
+        discord && user_id ? `https://cdn.discordapp.com/embed/avatars/${discordDefaultAvatar(user_id)}.png` : '/img/music-placeholder.svg'
     const style = `flex items-center gap-4 px-2 rounded-lg bg-[var(--color-text-disabled)]/30
         shadow-none ${className} min-h-[90px] h-[90px] max-h-[90px]
         ${(song_id || user_id || url) && 'transform transition hover:scale-102 hover:z-20 cursor-pointer'}`
-    const spotifyUrl = media_type === 'episode'
-        ? `${config.url.spotifyEpisode}/${song_id}`
-        : `${config.url.spotify}${song_id}`
+    const spotifyUrl = media_type === 'episode' ? `${config.url.spotifyEpisode}/${song_id}` : `${config.url.spotify}${song_id}`
     const discordUrl = `${config.url.discordUser}${user_id}`
     const [shouldRenderPlayer, setShouldRenderPlayer] = useState(false)
     const { ref } = useVisibility<HTMLAnchorElement>(() => setShouldRenderPlayer(true))
@@ -96,13 +95,7 @@ export default function TileCard({
 
     return (
         <div className={style}>
-            <InnerTileCard
-                src={src}
-                fallbackSrc={fallbackSrc}
-                onImageError={onImageError}
-                children={children}
-                user_id={user_id}
-            />
+            <InnerTileCard src={src} fallbackSrc={fallbackSrc} onImageError={onImageError} children={children} user_id={user_id} />
         </div>
     )
 }
@@ -110,25 +103,22 @@ export default function TileCard({
 function InnerTileCard({ src, fallbackSrc, onImageError, children, user_id, song, shouldRenderPlayer }: InnerTileCardProps) {
     return (
         <>
-            {song?.song_id
-                ? <ImageWithPlayer
-                    src={src}
-                    song={song}
-                    shouldRenderPlayer={shouldRenderPlayer}
-                /> : <Image
+            {song?.song_id ? (
+                <ImageWithPlayer src={src} song={song} shouldRenderPlayer={shouldRenderPlayer} />
+            ) : (
+                <Image
                     src={src}
                     alt={user_id ?? 'Tile card image'}
                     width={64}
                     height={64}
                     className='rounded-lg object-cover w-16 h-16'
-                    onError={event => {
+                    onError={(event) => {
                         onImageError?.()
                         if (!event.currentTarget.src.endsWith(fallbackSrc)) event.currentTarget.src = fallbackSrc
                     }}
-                />}
-            <div className='flex flex-col flex-1 min-w-0'>
-                {children}
-            </div>
+                />
+            )}
+            <div className='flex flex-col flex-1 min-w-0'>{children}</div>
         </>
     )
 }

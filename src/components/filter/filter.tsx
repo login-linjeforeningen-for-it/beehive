@@ -23,7 +23,7 @@ export default function FilterGroup({ filters = {}, close }: FilterGroupProps) {
     const router = useRouter()
     const pathname = usePathname()
     const selectedFilters = useRef<SelectedFilters>({})
-    const [ resetTrigger, setResetTrigger ] = useState(false)
+    const [resetTrigger, setResetTrigger] = useState(false)
     const [lang, setLang] = useState<Lang>('no')
     const [text, setText] = useState(no)
 
@@ -52,10 +52,10 @@ export default function FilterGroup({ filters = {}, close }: FilterGroupProps) {
             }
         })
 
-        router.push(pathname+'?'+params.toString())
+        router.push(pathname + '?' + params.toString())
     }
 
-    function params(){
+    function params() {
         const params = new URLSearchParams()
         return params.toString()
     }
@@ -111,27 +111,27 @@ export default function FilterGroup({ filters = {}, close }: FilterGroupProps) {
             })}
             <div className='mt-auto flex justify-between gap-4'>
                 <Button
-                    href={pathname+'?'+params()}
+                    href={pathname + '?' + params()}
                     target='_self'
                     variant='secondary-outlined'
-                    trailingIcon={<Replay className='h-5 w-5 fill-(--color-text-regular)'/>}
+                    trailingIcon={<Replay className='h-5 w-5 fill-(--color-text-regular)' />}
                     onClick={onReset}
                     size='medium'
                     className='w-full 400px:w-fit'
                 >
                     {text.reset}
                 </Button>
-                {close &&
+                {close && (
                     <Button
                         href=''
                         target='_self'
                         variant='secondary-outlined'
-                        leadingIcon={<KeyboardArrowUp className='h-6 w-6 fill-(--color-text-regular)'/>}
+                        leadingIcon={<KeyboardArrowUp className='h-6 w-6 fill-(--color-text-regular)' />}
                         onClick={close}
                         size='medium'
                         className='1000px:hidden'
                     />
-                }
+                )}
             </div>
         </div>
     )
@@ -165,13 +165,7 @@ function CheckTag({
 }) {
     return (
         <label className='group relative w-fit cursor-pointer'>
-            <input
-                className='peer absolute h-0 w-0 opacity-0'
-                type='checkbox'
-                id={id}
-                checked={checked}
-                onChange={onChange}
-            />
+            <input className='peer absolute h-0 w-0 opacity-0' type='checkbox' id={id} checked={checked} onChange={onChange} />
             <div
                 className={clsx(
                     'relative cursor-pointer rounded-[0.2em]',
@@ -183,7 +177,7 @@ function CheckTag({
                     'peer-focus-visible:ring-[0.1rem] peer-focus-visible:ring-[rgb(0,42,255)]',
                     'before:absolute before:left-2 before:top-2',
                     'before:h-[0.7rem] before:w-[0.3rem] before:rotate-45',
-                    'before:border-r-[0.18rem] before:border-b-[0.18rem] before:border-white before:content-[\'\']',
+                    "before:border-r-[0.18rem] before:border-b-[0.18rem] before:border-white before:content-['']",
                     'before:opacity-0 peer-checked:before:opacity-100'
                 )}
             >
@@ -225,7 +219,7 @@ function CheckBox({
                     'after:absolute after:left-1/2 after:top-[45%] after:h-[0.8rem] after:w-[0.4rem]',
                     'after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-45',
                     'after:border-r-[0.18rem] after:border-b-[0.18rem] after:border-(--color-text-on-primary)',
-                    'after:content-[\'\'] after:opacity-0 peer-checked:after:opacity-100'
+                    "after:content-[''] after:opacity-0 peer-checked:after:opacity-100"
                 )}
             />
             <div>
@@ -252,9 +246,7 @@ function Filter({
     resetTrigger: boolean
 }) {
     const [lang, setLang] = useState<Lang>('no')
-    const itemContainerClassName = type === 'check'
-        ? 'mt-4 flex flex-col gap-y-2'
-        : 'mt-[.7rem] flex flex-row flex-wrap gap-[.7rem]'
+    const itemContainerClassName = type === 'check' ? 'mt-4 flex flex-col gap-y-2' : 'mt-[.7rem] flex flex-row flex-wrap gap-[.7rem]'
 
     useEffect(() => {
         const temp = getCookie('lang')
@@ -263,20 +255,22 @@ function Filter({
 
     return (
         <div className='filter'>
-            <div className='text-[.9rem] font-medium tracking-[.15em] text-(--color-text-discreet)'>{ label[lang] }</div>
+            <div className='text-[.9rem] font-medium tracking-[.15em] text-(--color-text-discreet)'>{label[lang]}</div>
             <div className={itemContainerClassName}>
-                {filter.sort((a, b) => b.count - a.count).map((filterItem, index) => {
-                    return (
-                        <FilterItem
-                            key={`${filterItem.id}-${index}`}
-                            filter={filterItem}
-                            type={type}
-                            showCount={showCount}
-                            onSelect={getFilterItemOnSelect(onSelect, filterItem.id)}
-                            resetTrigger={resetTrigger}
-                        />
-                    )
-                })}
+                {filter
+                    .sort((a, b) => b.count - a.count)
+                    .map((filterItem, index) => {
+                        return (
+                            <FilterItem
+                                key={`${filterItem.id}-${index}`}
+                                filter={filterItem}
+                                type={type}
+                                showCount={showCount}
+                                onSelect={getFilterItemOnSelect(onSelect, filterItem.id)}
+                                resetTrigger={resetTrigger}
+                            />
+                        )
+                    })}
             </div>
         </div>
     )
@@ -295,7 +289,7 @@ function FilterItem({
     resetTrigger: boolean
     type: FilterType
 }) {
-    const [ checked, setChecked ] = useState(false)
+    const [checked, setChecked] = useState(false)
     const [lang, setLang] = useState<Lang>('no')
 
     useEffect(() => {
@@ -312,19 +306,12 @@ function FilterItem({
         onSelect(isSelected)
     }
 
-    if(type == 'tag') {
-        return (
-            <CheckTag
-                onChange={e => select(e.target.checked)}
-                id={filter.label[lang]}
-                label={filter.label[lang]}
-                checked={checked}
-            />
-        )
+    if (type == 'tag') {
+        return <CheckTag onChange={(e) => select(e.target.checked)} id={filter.label[lang]} label={filter.label[lang]} checked={checked} />
     }
     return (
         <CheckBox
-            onChange={e => select(e.target.checked)}
+            onChange={(e) => select(e.target.checked)}
             id={filter.label[lang]}
             label={filter.label[lang]}
             checked={checked}

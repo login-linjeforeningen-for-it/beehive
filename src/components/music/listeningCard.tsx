@@ -73,9 +73,10 @@ export default function ListeningCard({ song }: { song: CurrentlyListening }) {
         shadow-none w-full
         ${song.song_id && 'transform transition hover:scale-[1.015] hover:z-20'}
         min-h-[90px] h-[90px] max-h-[90px]`
-    const spotifyUrl = song.type === 'episode'
-        ? `${config.url.spotifyEpisode}/${song.song_id}?utm_source=login`
-        : `${config.url.spotify}${song.song_id}?utm_source=login`
+    const spotifyUrl =
+        song.type === 'episode'
+            ? `${config.url.spotifyEpisode}/${song.song_id}?utm_source=login`
+            : `${config.url.spotify}${song.song_id}?utm_source=login`
 
     function handleMouseEnter() {
         setShouldRenderPlayer(true)
@@ -88,26 +89,13 @@ export default function ListeningCard({ song }: { song: CurrentlyListening }) {
     if (!song.song_id) {
         return (
             <div className={style}>
-                <CardBody
-                    done={done}
-                    song={song}
-                    durationMs={durationMs}
-                    progressMs={progressMs}
-                    progressPercent={progressPercent}
-                />
+                <CardBody done={done} song={song} durationMs={durationMs} progressMs={progressMs} progressPercent={progressPercent} />
             </div>
         )
     }
 
     return (
-        <Link
-            href={spotifyUrl}
-            target='_blank'
-            className={style}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            ref={ref}
-        >
+        <Link href={spotifyUrl} target='_blank' className={style} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} ref={ref}>
             <CardBody
                 done={done}
                 song={song}
@@ -120,65 +108,51 @@ export default function ListeningCard({ song }: { song: CurrentlyListening }) {
     )
 }
 
-function CardBody({
-    done,
-    song,
-    progressPercent,
-    progressMs,
-    durationMs,
-    shouldRenderPlayer
-}: CardBodyProps) {
-    const innerTextStyle = `text-xs ${done
-        ? 'text-(--color-text-discreet)/50'
-        : 'text-(--color-text-discreet)'}`
+function CardBody({ done, song, progressPercent, progressMs, durationMs, shouldRenderPlayer }: CardBodyProps) {
+    const innerTextStyle = `text-xs ${done ? 'text-(--color-text-discreet)/50' : 'text-(--color-text-discreet)'}`
     return (
         <>
-            <ImageWithPlayer
-                song={{ ...song, media_type: song.type }}
-                shouldRenderPlayer={shouldRenderPlayer}
-            />
+            <ImageWithPlayer song={{ ...song, media_type: song.type }} shouldRenderPlayer={shouldRenderPlayer} />
             <div className='flex flex-col flex-1 min-w-0 relative'>
-                {done && (
-                    <Loader
-                        radius={20}
-                        className='absolute -top-3 -right-3.5 h-12 w-12'
-                        stroke='#0a0a0a50'
-                    />
-                )}
+                {done && <Loader radius={20} className='absolute -top-3 -right-3.5 h-12 w-12' stroke='#0a0a0a50' />}
                 <div className='flex justify-between items-center'>
                     <Marquee
                         text={song.name}
                         className='truncate'
-                        innerClassName={`font-medium ${done
-                            ? 'text-(--color-text-main)/50'
-                            : 'text-(--color-text-main)'}`}
+                        innerClassName={`font-medium ${done ? 'text-(--color-text-main)/50' : 'text-(--color-text-main)'}`}
                     />
                 </div>
-                {song.artist === 'Unknown' ? <>
-                    <Marquee text={song.album ?? ''} className='truncate' innerClassName={innerTextStyle} />
-                    <Marquee text={song.artist} className='truncate' innerClassName={innerTextStyle} />
-                </> : <>
-                    <Marquee text={song.artist} className='truncate' innerClassName={innerTextStyle} />
-                    <Marquee text={song.album ?? ''} className='truncate' innerClassName={innerTextStyle} />
-                </>}
+                {song.artist === 'Unknown' ? (
+                    <>
+                        <Marquee text={song.album ?? ''} className='truncate' innerClassName={innerTextStyle} />
+                        <Marquee text={song.artist} className='truncate' innerClassName={innerTextStyle} />
+                    </>
+                ) : (
+                    <>
+                        <Marquee text={song.artist} className='truncate' innerClassName={innerTextStyle} />
+                        <Marquee text={song.album ?? ''} className='truncate' innerClassName={innerTextStyle} />
+                    </>
+                )}
                 <div className='mt-2 flex items-center w-full gap-2'>
-                    <span className={`text-xs ${done
-                        ? 'text-(--color-text-discreet)/50'
-                        : 'text-(--color-text-discreet)'} min-w-10 text-right`}
+                    <span
+                        className={`text-xs ${
+                            done ? 'text-(--color-text-discreet)/50' : 'text-(--color-text-discreet)'
+                        } min-w-10 text-right`}
                     >
                         {msToMinSec(progressMs)}
                     </span>
                     <div className='h-1.5 flex-1 bg-(--color-progressbar-unfilled)/20 rounded-full overflow-hidden relative'>
                         <div
-                            className={`h-full ${done
-                                ? 'bg-(--color-progressbar)/20'
-                                : 'bg-(--color-progressbar)'} transition-all duration-1000 ease-linear`}
+                            className={`h-full ${
+                                done ? 'bg-(--color-progressbar)/20' : 'bg-(--color-progressbar)'
+                            } transition-all duration-1000 ease-linear`}
                             style={{ width: `${progressPercent}%` }}
                         />
                     </div>
-                    <span className={`text-xs ${done
-                        ? 'text-(--color-text-discreet)/50'
-                        : 'text-(--color-text-discreet)'} min-w-10 text-left`}
+                    <span
+                        className={`text-xs ${
+                            done ? 'text-(--color-text-discreet)/50' : 'text-(--color-text-discreet)'
+                        } min-w-10 text-left`}
                     >
                         {msToMinSec(durationMs)}
                     </span>

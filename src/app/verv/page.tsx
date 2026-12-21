@@ -16,7 +16,7 @@ export default async function Verv() {
         slides.push({
             imgSrc: `${config.url.cdn}/img/imagecarousel/${i}.jpg`,
             title: text.imageCarousel[String(i) as keyof typeof text.imageCarousel].title,
-            description: text.imageCarousel[String(i) as keyof typeof text.imageCarousel].description,
+            description: text.imageCarousel[String(i) as keyof typeof text.imageCarousel].description
         })
     }
 
@@ -26,12 +26,8 @@ export default async function Verv() {
                 <h1 className='heading-1 heading-1--top-left-corner'>{text.title}</h1>
             </div>
             <section className='mb-8 800px:mb-20 verv-intro page-section--normal'>
-                <p className='mt-0 p-highlighted'>
-                    {text.intro}
-                </p>
-                <p className='mt-0 p-regular'>
-                    {text.intro2}
-                </p>
+                <p className='mt-0 p-highlighted'>{text.intro}</p>
+                <p className='mt-0 p-regular'>{text.intro2}</p>
             </section>
             <section className='mb-8 800px:mb-20 col-span-full'>
                 {/* @ts-ignore */}
@@ -43,15 +39,8 @@ export default async function Verv() {
             </section>
             <VervTabs lang={lang} />
             <section className='mb-8 800px:mb-20 mt-8 400px:max-w-200 mx-auto page-section--normal'>
-                <h2
-                    className='heading-2'
-                >
-                    {text.apply.title}
-                </h2>
-                <p
-                    className='p-regular'
-                    dangerouslySetInnerHTML={{ __html:  text.apply.body }}
-                />
+                <h2 className='heading-2'>{text.apply.title}</h2>
+                <p className='p-regular' dangerouslySetInnerHTML={{ __html: text.apply.body }} />
                 {/* @ts-ignore */}
                 <Button
                     href='https://forms.gle/nQrJuqo3C9URLRM29'

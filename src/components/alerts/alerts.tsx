@@ -16,9 +16,8 @@ export default function Alerts() {
     const pathname = usePathname()
     const lang = normalizeLang(getCookie('lang'))
 
-
     function calculateDuration(text: string) {
-        const words = text.split(/\s+/).filter(word => word.length > 0).length
+        const words = text.split(/\s+/).filter((word) => word.length > 0).length
         const minutes = words / 180
         const ms = minutes * 60 * 1000
         return Math.max(ms, 5000)
@@ -33,8 +32,8 @@ export default function Alerts() {
                 const response = await fetch(`/api/alerts?page=${encodeURIComponent(pathname)}`, {
                     method: 'GET',
                     headers: {
-                        'Content-Type': 'application/json',
-                    },
+                        'Content-Type': 'application/json'
+                    }
                 })
                 if (response.ok) {
                     const result = await response.json()
@@ -79,10 +78,7 @@ export default function Alerts() {
     if (!showToast || !alert) return null
 
     return (
-        <div
-            className='fixed bottom-5 right-4 z-50 max-w-sm'
-            style={{ viewTransitionName: 'site-alerts' }}
-        >
+        <div className='fixed bottom-5 right-4 z-50 max-w-sm' style={{ viewTransitionName: 'site-alerts' }}>
             <Alert variant='info' className='shadow-lg'>
                 <div>
                     <h4 className='font-bold'>{lang === 'en' ? alert.title_en : alert.title_no}</h4>

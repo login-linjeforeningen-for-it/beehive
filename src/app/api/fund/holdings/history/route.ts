@@ -53,10 +53,13 @@ const RANGE_CONFIG: Record<HistoryRange, HistoryRangeConfig> = {
     '6m': { checkpoints: 26, stepDays: 7, lookbackDays: 260 }
 }
 
-const cacheByRange = new Map<HistoryRange, {
-    payload: HoldingsHistoryPayload
-    cachedUntil: number
-}>()
+const cacheByRange = new Map<
+    HistoryRange,
+    {
+        payload: HoldingsHistoryPayload
+        cachedUntil: number
+    }
+>()
 
 const HOLDINGS_SNAPSHOTS: HoldingsSnapshot[] = (() => {
     // holdingsData is an array of { until_date, holdning } objects
@@ -85,7 +88,6 @@ const HOLDINGS_SNAPSHOTS: HoldingsSnapshot[] = (() => {
 })()
 
 function getHoldingsForDate(dateStr: string): Holding[] {
-
     let activeSnapshot: HoldingsSnapshot | undefined
 
     for (const snapshot of HOLDINGS_SNAPSHOTS) {
@@ -104,16 +106,14 @@ function getHoldingsForDate(dateStr: string): Holding[] {
     return activeSnapshot?.holdings || []
 }
 
-const ALL_SYMBOLS = Array.from(
-    new Set(HOLDINGS_SNAPSHOTS.flatMap(s => s.holdings.map(h => h.symbol)))
-)
+const ALL_SYMBOLS = Array.from(new Set(HOLDINGS_SNAPSHOTS.flatMap((s) => s.holdings.map((h) => h.symbol))))
 
 function getDateKey(date: Date) {
     return date.toISOString().slice(0, 10)
 }
 
 function subDays(from: Date, days: number) {
-    return new Date(from.getTime() - (days * 24 * 60 * 60 * 1000))
+    return new Date(from.getTime() - days * 24 * 60 * 60 * 1000)
 }
 
 function isHistoryRange(value: string): value is HistoryRange {
@@ -172,11 +172,7 @@ async function fetchHistoricalCloseSeries(symbol: string, period1: Date, period2
     }
 }
 
-function closestValueOnOrBefore(
-    orderedDates: Date[],
-    closeByDate: Map<string, number>,
-    targetDate: Date
-) {
+function closestValueOnOrBefore(orderedDates: Date[], closeByDate: Map<string, number>, targetDate: Date) {
     let chosenValue: number | undefined
 
     for (const date of orderedDates) {
@@ -277,7 +273,7 @@ async function calculateHistory(baseCurrency: string, range: HistoryRange): Prom
                 hasExactDataDay = true
             }
 
-            return sum + (holding.shares * price * fxRate)
+            return sum + holding.shares * price * fxRate
         }, 0)
 
         return {
@@ -299,10 +295,7 @@ async function calculateHistory(baseCurrency: string, range: HistoryRange): Prom
     }
 }
 
-async function getCachedHistory(
-    baseCurrency = BASE_CURRENCY,
-    range: HistoryRange = '1m'
-): Promise<HoldingsHistoryPayload> {
+async function getCachedHistory(baseCurrency = BASE_CURRENCY, range: HistoryRange = '1m'): Promise<HoldingsHistoryPayload> {
     const now = Date.now()
     const cachedEntry = cacheByRange.get(range)
     if (cachedEntry && now < cachedEntry.cachedUntil && cachedEntry.payload.currency === baseCurrency) {

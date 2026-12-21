@@ -14,7 +14,7 @@ async function fetcher(url: string) {
     return data
 }
 
-function CurrentSummary({ text, listeners }: { text: string, listeners: number }) {
+function CurrentSummary({ text, listeners }: { text: string; listeners: number }) {
     return (
         <div className='bg-(--color-bg-surface) rounded-lg w-full h-full p-4'>
             <div className='flex items-center justify-between'>
@@ -28,11 +28,11 @@ function CurrentSummary({ text, listeners }: { text: string, listeners: number }
     )
 }
 
-export default function MusicDashboardToday({ initialData, lang }: { initialData: Music, lang: Lang }) {
-    const text = (lang === 'no' ? no : en)
+export default function MusicDashboardToday({ initialData, lang }: { initialData: Music; lang: Lang }) {
+    const text = lang === 'no' ? no : en
     const { data }: { data: Music } = useSWR('/api/music', fetcher, {
         refreshInterval: 5000,
-        fallbackData: initialData,
+        fallbackData: initialData
     })
 
     useEffect(() => {

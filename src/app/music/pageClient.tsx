@@ -64,20 +64,19 @@ function PrivacyDisclaimer({ lang }: { lang: Lang }) {
                 <X color='#fd8738' className='cursor-pointer' onClick={handleHide} />
             </div>
             <h1 className='text-xs'>{text.description}</h1>
-            <h1
-                onClick={handleHideForever}
-                className='text-xs text-primary-500 cursor-pointer'
-            >{text.noshow}</h1>
+            <h1 onClick={handleHideForever} className='text-xs text-primary-500 cursor-pointer'>
+                {text.noshow}
+            </h1>
             <div className='h-1 bg-primary-500 w-0 mb-1 rounded-lg animate-[slide_8s_linear_forwards]' />
         </div>
     )
 }
 
-export default function Music({ initialData, lang }: { initialData: Music, lang: Lang }) {
-    const text = (lang === 'no' ? no : en)
+export default function Music({ initialData, lang }: { initialData: Music; lang: Lang }) {
+    const text = lang === 'no' ? no : en
     const { data }: { data: Music } = useSWR('/api/music', fetcher, {
         refreshInterval: 5000,
-        fallbackData: initialData,
+        fallbackData: initialData
     })
 
     return (

@@ -41,12 +41,10 @@ export default function GroupToggle({
         small: '!px-[0.6rem]',
         medium: '!px-[0.8rem]',
         large: '!px-[1.2rem]',
-        xl: '!px-[1.8rem]',
+        xl: '!px-[1.8rem]'
     }
 
-    const groupVariantClass = groupVariant === 'outlined'
-        ? 'border-[0.13rem] border-solid border-(--color-btn-secondary-outlined)'
-        : ''
+    const groupVariantClass = groupVariant === 'outlined' ? 'border-[0.13rem] border-solid border-(--color-btn-secondary-outlined)' : ''
 
     const groupClass = clsx(
         'inline-flex overflow-hidden rounded-(--border-radius)',
@@ -54,7 +52,7 @@ export default function GroupToggle({
         groupVariant === 'ghost' && 'py-[0.13rem]',
         `group-toggle--${groupVariant}`,
         `group-toggle--${size}`,
-        className,
+        className
     )
 
     function setView(view: string) {
@@ -64,11 +62,7 @@ export default function GroupToggle({
     }
 
     return (
-        <div
-            className={groupClass}
-            role='group'
-            aria-label={ariaLabel}
-        >
+        <div className={groupClass} role='group' aria-label={ariaLabel}>
             {options.map((option, index) => {
                 const isActive = activeOptionIndex === index
                 const { text, leadingIcon, trailingIcon } = option
@@ -77,12 +71,12 @@ export default function GroupToggle({
                 const isLast = index === options.length - 1
                 const activeStateClass = isActive
                     ? clsx(
-                        'active pointer-events-none',
-                        '[&_svg]:fill-(--color-primary)',
-                        '[&_svg_*]:fill-(--color-primary)',
-                        '[&_i]:text-(--color-primary)',
-                        'text-(--color-primary)',
-                    )
+                          'active pointer-events-none',
+                          '[&_svg]:fill-(--color-primary)',
+                          '[&_svg_*]:fill-(--color-primary)',
+                          '[&_i]:text-(--color-primary)',
+                          'text-(--color-primary)'
+                      )
                     : ''
 
                 const dividerClass = isFirst
@@ -98,7 +92,7 @@ export default function GroupToggle({
                     groupVariant === 'ghost' && isFirst && '!rounded-l-(--border-radius)',
                     groupVariant === 'ghost' && isLast && '!rounded-r-(--border-radius)',
                     isIconOnly && iconPaddingBySize[size],
-                    activeStateClass,
+                    activeStateClass
                 )
 
                 return (

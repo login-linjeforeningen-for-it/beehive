@@ -84,7 +84,7 @@ async function Event({ event }: { event: GetEventProps }) {
                                 // @ts-ignore
                                 new Date(event.time_start),
                                 // @ts-ignore
-                                new Date(event.time_end),
+                                new Date(event.time_end)
                             ) && (
                                 // @ts-ignore
                                 <span
@@ -97,15 +97,13 @@ async function Event({ event }: { event: GetEventProps }) {
                                 new Date(event.time_start),
                                 // @ts-ignore
                                 new Date(event.time_end),
-                                lang,
+                                lang
                             )}
                         </div>
                         {/* @ts-ignore */}
                         {event.time_type !== 'whole_day' && (
                             <div className='flex flex-row items-center text-[1.6rem] font-medium'>
-                                <Schedule
-                                    className='w-[1.8rem] h-[1.8rem] text-[1.8rem] mt-[-0.3rem] mr-[0.3rem] fill-(--color-text-main)'
-                                />
+                                <Schedule className='w-[1.8rem] h-[1.8rem] text-[1.8rem] mt-[-0.3rem] mr-[0.3rem] fill-(--color-text-main)' />
                                 {/* @ts-ignore */}
                                 {event.time_type === 'to_be_determined' ? 'TBD' : formatTimeHHMM(new Date(event.time_start))}
                                 {/* @ts-ignore */}
@@ -120,9 +118,7 @@ async function Event({ event }: { event: GetEventProps }) {
                     {event.location && (
                         <>
                             <div className='inline-flex items-center text-(--color-text-discreet)'>
-                                <Pin
-                                    className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                />
+                                <Pin className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                 {text.info.location}:
                             </div>
                             <div className='font-medium text-(--color-text-regular) wrap-break-word hyphens-auto'>
@@ -311,22 +307,34 @@ function getDefaultBanner(category: string, color: string) {
 
     switch (category) {
         case 'Sosialt':
-            {/* @ts-ignore */}
+            {
+                /* @ts-ignore */
+            }
             return <DefaultSocialBanner color={color} className={bannerClassName} />
         case 'EvntKom':
-            {/* @ts-ignore */}
+            {
+                /* @ts-ignore */
+            }
             return <DefaultSocialBanner color={color} className={bannerClassName} />
         case 'TekKom':
-            {/* @ts-ignore */}
+            {
+                /* @ts-ignore */
+            }
             return <DefaultTekkomBanner color={color} className={bannerClassName} />
         case 'CTF':
-            {/* @ts-ignore */}
+            {
+                /* @ts-ignore */
+            }
             return <DefaultCtfBanner color={color} className={bannerClassName} />
         case 'BedKom':
-            {/* @ts-ignore */}
+            {
+                /* @ts-ignore */
+            }
             return <DefaultBedpresBanner color={color} className={bannerClassName} />
         default:
-            {/* @ts-ignore */}
+            {
+                /* @ts-ignore */
+            }
             return <DefaultEventBanner color={color} className={bannerClassName} />
     }
 }

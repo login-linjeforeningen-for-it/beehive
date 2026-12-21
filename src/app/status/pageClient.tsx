@@ -9,13 +9,7 @@ import no from '@text/status/no.json'
 
 type StatusText = typeof en
 
-export default function PageClient({
-    lang,
-    monitoring
-}: {
-    lang: Lang
-    monitoring: MonitoringService[]
-}) {
+export default function PageClient({ lang, monitoring }: { lang: Lang; monitoring: MonitoringService[] }) {
     const router = useRouter()
     const text = lang === 'no' ? no : en
     const summary = useMemo(() => getSummary(monitoring), [monitoring])
@@ -33,13 +27,9 @@ export default function PageClient({
             <div className='page-section--normal flex flex-col gap-4 800px:gap-5'>
                 <section>
                     <div className='max-w-190'>
-                        <h1 className='heading-1 heading-1--top-left-corner mb-0!'>
-                            {text.title}
-                        </h1>
+                        <h1 className='heading-1 heading-1--top-left-corner mb-0!'>{text.title}</h1>
                         <p className='mt-3 border-l-4 border-l-(--color-primary) pl-3 text-(--color-text-regular)'>
-                            {summary.healthyServices === summary.totalServices
-                                ? text.allOperational
-                                : text.someIssues}
+                            {summary.healthyServices === summary.totalServices ? text.allOperational : text.someIssues}
                         </p>
                     </div>
 
@@ -49,25 +39,16 @@ export default function PageClient({
                         <SummaryCard label={text.summary.avgResponse} value={formatDelay(summary.averageDelay)} />
                         <SummaryCard
                             label={text.summary.lastUpdated}
-                            value={summary.lastUpdated
-                                ? formatTimestamp(summary.lastUpdated, lang)
-                                : text.values.notAvailable}
+                            value={summary.lastUpdated ? formatTimestamp(summary.lastUpdated, lang) : text.values.notAvailable}
                         />
                     </div>
 
-                    <p className='mt-4 text-sm text-(--color-text-discreet)'>
-                        {text.legend.description}
-                    </p>
+                    <p className='mt-4 text-sm text-(--color-text-discreet)'>{text.legend.description}</p>
                 </section>
 
                 <section className='grid gap-4 1000px:grid-cols-2'>
                     {monitoring.map((service) => (
-                        <ServiceCard
-                            key={service.id}
-                            service={service}
-                            lang={lang}
-                            text={text}
-                        />
+                        <ServiceCard key={service.id} service={service} lang={lang} text={text} />
                     ))}
                 </section>
             </div>
@@ -75,29 +56,19 @@ export default function PageClient({
     )
 }
 
-function ServiceCard({
-    service,
-    lang,
-    text,
-}: {
-    service: MonitoringService
-    lang: Lang
-    text: StatusText
-}) {
+function ServiceCard({ service, lang, text }: { service: MonitoringService; lang: Lang; text: StatusText }) {
     const [open, setOpen] = useState(false)
     const latestBar = service.bars[0]
     const averageDelay = getAverageDelay(service.bars)
     return (
         <article
-            onClick={() => setOpen(prev => !prev)}
+            onClick={() => setOpen((prev) => !prev)}
             className={
                 'rounded-lg bg-(--color-bg-surface) p-4 800px:p-5 cursor-pointer hover:bg-(--color-bg-surface-raised) transition-colors'
             }
         >
             <div className='flex items-center justify-between gap-3'>
-                <h2 className='text-[1.1rem] font-semibold leading-tight text-(--color-text-main)'>
-                    {service.name}
-                </h2>
+                <h2 className='text-[1.1rem] font-semibold leading-tight text-(--color-text-main)'>{service.name}</h2>
                 <ChevronDown className={`h-4 w-4 shrink-0 text-(--color-text-discreet) transition-transform ${open ? 'rotate-180' : ''}`} />
             </div>
 
@@ -109,11 +80,7 @@ function ServiceCard({
                         value={latestBar ? formatDelay(latestBar.delay) : text.values.notAvailable}
                         label={text.service.responseTime}
                     />
-                    <InlineMetric
-                        icon={Watch}
-                        value={formatDelay(averageDelay)}
-                        label={text.summary.avgResponse}
-                    />
+                    <InlineMetric icon={Watch} value={formatDelay(averageDelay)} label={text.summary.avgResponse} />
                     <InlineMetric
                         icon={Clock3}
                         value={latestBar ? formatTimestamp(latestBar.timestamp, lang) : text.values.notAvailable}
@@ -123,17 +90,19 @@ function ServiceCard({
 
                 <div className='flex items-end justify-start overflow-x-auto 800px:justify-end'>
                     <div className='flex items-end gap-1 pb-1'>
-                        {service.bars.slice(0, 30).toReversed().map((bar, index) => (
-                            <div
-                                key={`${service.id}-${bar.timestamp}-${index}`}
-                                className={`h-8 w-1.5 shrink-0 rounded-full ${getBarClassName(bar)}`}
-                                title={getBarTitle(bar, lang, text)}
-                            />
-                        ))}
+                        {service.bars
+                            .slice(0, 30)
+                            .toReversed()
+                            .map((bar, index) => (
+                                <div
+                                    key={`${service.id}-${bar.timestamp}-${index}`}
+                                    className={`h-8 w-1.5 shrink-0 rounded-full ${getBarClassName(bar)}`}
+                                    title={getBarTitle(bar, lang, text)}
+                                />
+                            ))}
                     </div>
                 </div>
             </div>
-
 
             {open ? (
                 <div className='mt-3 rounded-lg bg-(--color-bg-body) p-4'>
@@ -142,18 +111,12 @@ function ServiceCard({
                         <DetailRow label={text.service.enabled} value={booleanText(service.enabled, text)} />
                         <DetailRow label={text.service.url} value={service.url || text.values.notAvailable} />
                         <DetailRow label={text.service.port} value={String(service.port)} />
-                        <DetailRow
-                            label={text.service.maxConsecutiveFailures}
-                            value={String(service.maxConsecutiveFailures)}
-                        />
+                        <DetailRow label={text.service.maxConsecutiveFailures} value={String(service.maxConsecutiveFailures)} />
                         <DetailRow
                             label={text.service.responseTime}
                             value={latestBar ? formatDelay(latestBar.delay) : text.values.notAvailable}
                         />
-                        <DetailRow
-                            label={text.service.note}
-                            value={latestBar?.note || text.values.none}
-                        />
+                        <DetailRow label={text.service.note} value={latestBar?.note || text.values.none} />
                         <DetailRow
                             label={text.service.timestamp}
                             value={latestBar ? formatTimestamp(latestBar.timestamp, lang) : text.values.notAvailable}
@@ -162,9 +125,7 @@ function ServiceCard({
 
                     {service.checks?.length ? (
                         <div className='mt-4 border-t border-(--color-border-default) pt-4'>
-                            <h3 className='text-sm font-semibold text-(--color-text-main)'>
-                                {text.service.urls}
-                            </h3>
+                            <h3 className='text-sm font-semibold text-(--color-text-main)'>{text.service.urls}</h3>
                             <div className='mt-3 grid gap-2'>
                                 {service.checks.map((check) => (
                                     <div
@@ -172,24 +133,18 @@ function ServiceCard({
                                         className='rounded-(--border-radius) bg-(--color-bg-surface) px-3 py-2'
                                     >
                                         <div className='flex flex-wrap items-center justify-between gap-2'>
-                                            <p className='text-sm font-medium text-(--color-text-main)'>
-                                                {check.name}
-                                            </p>
+                                            <p className='text-sm font-medium text-(--color-text-main)'>{check.name}</p>
                                             <Badge
                                                 text={check.status ? text.statuses.healthy : text.statuses.issues}
                                                 variant={check.status ? 'success' : 'danger'}
                                             />
                                         </div>
-                                        <p className='mt-1 wrap-break-word text-xs text-(--color-text-regular)'>
-                                            {check.url}
-                                        </p>
+                                        <p className='mt-1 wrap-break-word text-xs text-(--color-text-regular)'>{check.url}</p>
                                         <p className='mt-1 text-xs text-(--color-text-discreet)'>
                                             {text.service.checkStatus}: {check.actualStatus ?? text.values.unknown}
                                             {check.expectedStatus ? ` / ${check.expectedStatus}` : ''} · {formatDelay(check.delay)}
                                         </p>
-                                        <p className='mt-1 text-xs text-(--color-text-discreet)'>
-                                            {check.note}
-                                        </p>
+                                        <p className='mt-1 text-xs text-(--color-text-discreet)'>{check.note}</p>
                                     </div>
                                 ))}
                             </div>
@@ -198,18 +153,13 @@ function ServiceCard({
 
                     <div className='mt-4 border-t border-(--color-border-default) pt-4'>
                         <div className='flex items-center justify-between'>
-                            <h3 className='text-sm font-semibold text-(--color-text-main)'>
-                                {text.service.certificate}
-                            </h3>
+                            <h3 className='text-sm font-semibold text-(--color-text-main)'>{text.service.certificate}</h3>
                             {getCertStatus(service.certificate)}
                         </div>
                         {service.certificate ? (
                             <div className='mt-3 grid gap-3 700px:grid-cols-2'>
                                 <DetailRow label={text.service.subject} value={service.certificate.subjectCN} />
-                                <DetailRow
-                                    label={text.service.issuer}
-                                    value={getCertificateIssuer(service.certificate)}
-                                />
+                                <DetailRow label={text.service.issuer} value={getCertificateIssuer(service.certificate)} />
                                 <DetailRow
                                     label={text.service.validFrom}
                                     value={formatCertificateDate(service.certificate.validFrom, lang, text)}
@@ -233,29 +183,16 @@ function ServiceCard({
     )
 }
 
-
-function SummaryCard({ label, value }: { label: string, value: string }) {
+function SummaryCard({ label, value }: { label: string; value: string }) {
     return (
         <div className='rounded-lg bg-(--color-bg-body) px-4 py-3'>
-            <p className='text-xs uppercase tracking-[0.12em] text-(--color-text-discreet)'>
-                {label}
-            </p>
-            <p className='mt-1 text-[1.05rem] font-semibold text-(--color-text-main)'>
-                {value}
-            </p>
+            <p className='text-xs uppercase tracking-[0.12em] text-(--color-text-discreet)'>{label}</p>
+            <p className='mt-1 text-[1.05rem] font-semibold text-(--color-text-main)'>{value}</p>
         </div>
     )
 }
 
-function InlineMetric({
-    icon: Icon,
-    label,
-    value
-}: {
-    icon: typeof Clock3
-    label: string
-    value: string
-}) {
+function InlineMetric({ icon: Icon, label, value }: { icon: typeof Clock3; label: string; value: string }) {
     return (
         <div className='flex min-w-0 items-center gap-2'>
             <Icon className='h-4 w-4 shrink-0 text-(--color-text-discreet)' />
@@ -266,23 +203,11 @@ function InlineMetric({
     )
 }
 
-function DetailRow({
-    label,
-    value,
-    className = ''
-}: {
-    label: string
-    value: string
-    className?: string
-}) {
+function DetailRow({ label, value, className = '' }: { label: string; value: string; className?: string }) {
     return (
         <div className={className}>
-            <p className='text-xs uppercase tracking-[0.12em] text-(--color-text-discreet)'>
-                {label}
-            </p>
-            <p className='mt-1 wrap-break-word text-sm text-(--color-text-main)'>
-                {value}
-            </p>
+            <p className='text-xs uppercase tracking-[0.12em] text-(--color-text-discreet)'>{label}</p>
+            <p className='mt-1 wrap-break-word text-sm text-(--color-text-main)'>{value}</p>
         </div>
     )
 }
@@ -317,9 +242,7 @@ function getBarClassName(bar: MonitoringBar) {
         return 'bg-[#d9a52c] in-[.light]:bg-[#f1c75b]'
     }
 
-    return bar.status
-        ? 'bg-[#23a55a] in-[.light]:bg-[#3fbf70]'
-        : 'bg-[#d9534f] in-[.light]:bg-[#db6a67]'
+    return bar.status ? 'bg-[#23a55a] in-[.light]:bg-[#3fbf70]' : 'bg-[#d9534f] in-[.light]:bg-[#db6a67]'
 }
 
 function getAverageDelay(bars: MonitoringBar[]) {
@@ -335,9 +258,8 @@ function getSummary(monitoring: MonitoringService[]) {
     const latestBars = monitoring.map((service) => service.bars[0]).filter(Boolean) as MonitoringBar[]
     const healthyServices = monitoring.filter((service) => getServiceStatus(service) === 'healthy').length
     const averageDelay = getAverageDelay(latestBars)
-    const lastUpdated = latestBars
-        .map((bar) => bar.timestamp)
-        .sort((left, right) => new Date(right).getTime() - new Date(left).getTime())[0] || null
+    const lastUpdated =
+        latestBars.map((bar) => bar.timestamp).sort((left, right) => new Date(right).getTime() - new Date(left).getTime())[0] || null
 
     return {
         totalServices: monitoring.length,
@@ -381,11 +303,7 @@ function getCertificateIssuer(certificate: MonitoringCertificate) {
 }
 
 function getBarTitle(bar: MonitoringBar, lang: Lang, text: StatusText) {
-    const status = bar.expectedDown
-        ? text.statuses.planned
-        : bar.status
-            ? text.statuses.healthy
-            : text.statuses.issues
+    const status = bar.expectedDown ? text.statuses.planned : bar.status ? text.statuses.healthy : text.statuses.issues
 
     return [
         `${text.service.status}: ${status}`,

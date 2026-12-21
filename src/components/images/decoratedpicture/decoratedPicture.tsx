@@ -14,7 +14,13 @@ type DecoratedPictureProps = {
 }
 
 export default function DecoratedPicture({
-    imgUrl, variant, width, height, cornerSize, cover = false, className = ''
+    imgUrl,
+    variant,
+    width,
+    height,
+    cornerSize,
+    cover = false,
+    className = ''
 }: DecoratedPictureProps) {
     const [isLoaded, setIsLoaded] = useState(false)
     const maskID = `mask-${variant}-${width}-${height}`
@@ -155,14 +161,7 @@ export default function DecoratedPicture({
                 xmlns='http://www.w3.org/2000/svg'
             >
                 {renderDecorations()}
-                {!isLoaded && (
-                    <rect
-                        width={width}
-                        height={height}
-                        clipPath={`url(#${maskID})`}
-                        className='fill-[rgba(100,100,100,.3)]'
-                    />
-                )}
+                {!isLoaded && <rect width={width} height={height} clipPath={`url(#${maskID})`} className='fill-[rgba(100,100,100,.3)]' />}
                 <image
                     // @ts-ignore
                     clipPath={`url(#${maskID})`}

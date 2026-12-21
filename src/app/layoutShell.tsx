@@ -15,20 +15,16 @@ type LayoutShellProps = {
     accessToken: string | null
 }
 
-export default function LayoutShell({
-    children,
-    lang,
-    theme,
-    accessToken,
-}: LayoutShellProps) {
+export default function LayoutShell({ children, lang, theme, accessToken }: LayoutShellProps) {
     const path = usePathname() || ''
     const page = path.split('/').pop()
     const dashboard = path.includes('dashboard') || path === '/tv'
     const lockDocumentScroll = page === 'pwned' || path === '/tv'
     const hideFooter = page === 'pwned' || dashboard
-    const pwnedHeaderClassName = 'fixed top-0 z-900 w-full bg-(--color-bg-topbar-fallback) '
-        + 'supports-[backdrop-filter:blur(0px)]:bg-(--color-bg-topbar) '
-        + 'supports-[backdrop-filter:blur(0px)]:backdrop-blur-[20px]'
+    const pwnedHeaderClassName =
+        'fixed top-0 z-900 w-full bg-(--color-bg-topbar-fallback) ' +
+        'supports-[backdrop-filter:blur(0px)]:bg-(--color-bg-topbar) ' +
+        'supports-[backdrop-filter:blur(0px)]:backdrop-blur-[20px]'
 
     useEffect(() => {
         const html = document.documentElement
@@ -72,9 +68,7 @@ export default function LayoutShell({
                     !dashboard && page !== 'pwned' && 'min-h-[calc(100vh-var(--h-topbar))]'
                 )}
             >
-                <ViewTransition>
-                    {children}
-                </ViewTransition>
+                <ViewTransition>{children}</ViewTransition>
             </main>
             {!hideFooter && (
                 <footer className='bg-(--color-bg-footer)'>

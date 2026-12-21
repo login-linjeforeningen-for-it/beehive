@@ -15,21 +15,21 @@ async function fetcher(url: string) {
     return data
 }
 
-export default function MusicPreviewClient({ initialData, lang }: { initialData: Music, lang: Lang }) {
+export default function MusicPreviewClient({ initialData, lang }: { initialData: Music; lang: Lang }) {
     const { data }: { data: Music } = useSWR('/api/music', fetcher, {
         refreshInterval: 30000,
-        fallbackData: initialData,
+        fallbackData: initialData
     })
     const text = lang === 'no' ? no : en
-    const songs = Array.isArray(data.currentlyListening) && data.currentlyListening.length > 0
-        ? data.currentlyListening
-        : []
-    const uniqueSongs = Array.from(new Map(songs.map(s => [s.id, s])).values()).slice(0, 4)
+    const songs = Array.isArray(data.currentlyListening) && data.currentlyListening.length > 0 ? data.currentlyListening : []
+    const uniqueSongs = Array.from(new Map(songs.map((s) => [s.id, s])).values()).slice(0, 4)
 
     function SongPreview() {
-        return  (
+        return (
             <div className='grid grid-cols-1 md:grid-cols-2 gap-4 place-items-center w-full hover:overflow-visible'>
-                {uniqueSongs.map((song) => <ListeningCard key={song.id} song={song} />)}
+                {uniqueSongs.map((song) => (
+                    <ListeningCard key={song.id} song={song} />
+                ))}
             </div>
         )
     }
@@ -42,9 +42,7 @@ export default function MusicPreviewClient({ initialData, lang }: { initialData:
             <section className='pt-8 max-w-(--w-page) 800px:px-4 800px:mx-auto 1000px:w-full'>
                 <div className='flex justify-between items-center px-8 1000px:px-4'>
                     <div className='gap-2 flex place-items-center'>
-                        <h2 className='py-2 font-normal text-2xl'>
-                            {text.musicPreview.title}
-                        </h2>
+                        <h2 className='py-2 font-normal text-2xl'>{text.musicPreview.title}</h2>
                         <PlayIcon />
                     </div>
                     <Link
@@ -57,9 +55,7 @@ export default function MusicPreviewClient({ initialData, lang }: { initialData:
                             after:border-solid after:border-(--color-link-primary)
                             after:transform after:-rotate-45 after:z-5 after:transition-all'
                     >
-                        <span className='hidden 350px:block group-hover:text-(--color-link-primary)'>
-                            {text.musicPreview.seeAll}
-                        </span>
+                        <span className='hidden 350px:block group-hover:text-(--color-link-primary)'>{text.musicPreview.seeAll}</span>
                     </Link>
                 </div>
                 <div className='px-4'>

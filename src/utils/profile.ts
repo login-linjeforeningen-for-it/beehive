@@ -32,16 +32,16 @@ export type AuthentikProfile = {
 export async function getAuthentikProfile(accessToken: string): Promise<AuthentikProfile | null> {
     const response = await fetch(`${config.url.appApi}/auth/me`, {
         headers: {
-            Authorization: `Bearer ${accessToken}`,
+            Authorization: `Bearer ${accessToken}`
         },
-        cache: 'no-store',
+        cache: 'no-store'
     })
 
     if (!response.ok) {
         return null
     }
 
-    return await response.json() as AuthentikProfile
+    return (await response.json()) as AuthentikProfile
 }
 
 export function formatProfileDate(value: string | null, lang: Lang) {
@@ -59,7 +59,7 @@ export function formatProfileDate(value: string | null, lang: Lang) {
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit',
+        minute: '2-digit'
     }).format(date)
 }
 
@@ -98,6 +98,6 @@ export function getProfileAttributes(profile: AuthentikProfile | null) {
         .filter(([, value]) => value !== null && value !== undefined && String(value).length > 0)
         .map(([key, value]) => ({
             key,
-            value: Array.isArray(value) ? value.join(', ') : String(value),
+            value: Array.isArray(value) ? value.join(', ') : String(value)
         }))
 }

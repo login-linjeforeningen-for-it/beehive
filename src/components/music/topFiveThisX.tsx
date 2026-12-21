@@ -4,7 +4,7 @@ import en from '@text/music/en.json'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 
 type IntervalKey =
-    'today'
+    | 'today'
     | 'yesterday'
     | 'thisWeek'
     | 'thisMonth'
@@ -25,7 +25,7 @@ type InnerTopFiveThisXProps = {
     extraPadding?: boolean
 }
 
-export default function TopFiveThisX({ data, lang }: { data: Music, lang: Lang }) {
+export default function TopFiveThisX({ data, lang }: { data: Music; lang: Lang }) {
     const [openOne, setOpenOne] = useState(false)
     const [openTwo, setOpenTwo] = useState(false)
     const [openThree, setOpenThree] = useState(false)
@@ -50,7 +50,7 @@ export default function TopFiveThisX({ data, lang }: { data: Music, lang: Lang }
 
 export function InnerTopFiveThisX({ interval, data, lang, open, setOpen, dropdown, extraPadding }: InnerTopFiveThisXProps) {
     const text = lang === 'no' ? no : en
-    const lookup: Record<IntervalKey, { data: (TopXSong | TopXEpisode)[], text: string }> = {
+    const lookup: Record<IntervalKey, { data: (TopXSong | TopXEpisode)[]; text: string }> = {
         today: { data: data.topFiveToday, text: text.topx.today },
         yesterday: { data: data.topFiveYesterday, text: text.topx.yesterday },
         thisWeek: { data: data.topFiveThisWeek, text: text.topx.thisWeek },
@@ -60,7 +60,7 @@ export function InnerTopFiveThisX({ interval, data, lang, open, setOpen, dropdow
         thisYear: { data: data.topFiveThisYear, text: text.topx.thisYear },
         lastYear: { data: data.topFiveLastYear, text: text.topx.lastYear },
         episodesThisMonth: { data: data.topFiveEpisodesThisMonth, text: text.topx.episodesThisMonth },
-        episodesLastMonth: { data: data.topFiveEpisodesLastMonth, text: text.topx.episodesLastMonth },
+        episodesLastMonth: { data: data.topFiveEpisodesLastMonth, text: text.topx.episodesLastMonth }
     }
 
     const songsToShow = lookup[interval] ?? []

@@ -9,21 +9,24 @@ import { Decoration } from '@components/decoration/wrapper'
 import { normalizeLang } from '@utils/lang'
 
 function Egg({
-    className, color, rotation = 0, width = 100, height = 135,
-    outlineColor = 'rgba(0,0,0,0.2)', outlineWidth = 3
+    className,
+    color,
+    rotation = 0,
+    width = 100,
+    height = 135,
+    outlineColor = 'rgba(0,0,0,0.2)',
+    outlineWidth = 3
 }: {
-    className?: string; color: string; rotation?: number;
-    width?: number; height?: number; outlineColor?: string;
+    className?: string
+    color: string
+    rotation?: number
+    width?: number
+    height?: number
+    outlineColor?: string
     outlineWidth?: number
 }) {
     return (
-        <svg
-            viewBox='0 0 100 135'
-            className={className}
-            width={width}
-            height={height}
-            xmlns='http://www.w3.org/2000/svg'
-        >
+        <svg viewBox='0 0 100 135' className={className} width={width} height={height} xmlns='http://www.w3.org/2000/svg'>
             <g transform={`rotate(${rotation} 50 67.5)`}>
                 <path
                     d='M50 0 C20 0 0 35 0 75 C0 110 20 135 50 135 C80 135 100 110 100 75 C100 35 80 0 50 0 Z'
@@ -47,30 +50,27 @@ export default async function EventsPreview() {
         highlighted: true
     })
 
-    const events = (typeof eventsResponse === 'string'
-        ? []
-        : (Array.isArray(eventsResponse.events) ? eventsResponse.events : []))
-        .filter((event: GetEventProps) => {
+    const events = (typeof eventsResponse === 'string' ? [] : Array.isArray(eventsResponse.events) ? eventsResponse.events : []).filter(
+        (event: GetEventProps) => {
             const start = new Date(event.time_end).getTime()
             const now = new Date().getTime()
             return start - now > 0
-        })
+        }
+    )
 
     const lang = normalizeLang((await cookies()).get('lang')?.value)
     const text = lang === 'no' ? no : en
 
     return (
         <>
-            <section  test-id='events' className='pt-8 max-w-(--w-page) 800px:px-4 800px:mx-auto 1000px:w-full relative'>
+            <section test-id='events' className='pt-8 max-w-(--w-page) 800px:px-4 800px:mx-auto 1000px:w-full relative'>
                 <Decoration type='easter'>
                     <div className='absolute -left-4 bottom-20 hidden lg:block opacity-80 pointer-events-none'>
                         <Egg color='#b5ead7' className='w-12' rotation={-10} />
                     </div>
                 </Decoration>
                 <div className='flex justify-between items-center px-8 1000px:px-4'>
-                    <h2 className='py-2 font-normal text-2xl'>
-                        {text.eventsPreview.title}
-                    </h2>
+                    <h2 className='py-2 font-normal text-2xl'>{text.eventsPreview.title}</h2>
                     <Link
                         href='/events'
                         className='group relative block p-[.5em_1.5em_.5em_1em]
@@ -81,9 +81,7 @@ export default async function EventsPreview() {
                             after:border-solid after:border-(--color-link-primary)
                             after:transform after:-rotate-45 after:z-5 after:transition-all'
                     >
-                        <span className='hidden 350px:block group-hover:text-(--color-link-primary)'>
-                            {text.eventsPreview.seeAll}
-                        </span>
+                        <span className='hidden 350px:block group-hover:text-(--color-link-primary)'>{text.eventsPreview.seeAll}</span>
                     </Link>
                 </div>
                 {events.length > 0 && (

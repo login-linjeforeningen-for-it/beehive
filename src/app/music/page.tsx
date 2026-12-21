@@ -13,14 +13,14 @@ const comicNeue = Comic_Neue({ subsets: ['latin'], weight: ['400', '700'] })
 export const metadata: Metadata = {
     robots: {
         index: false,
-        follow: false,
-    },
+        follow: false
+    }
 }
 
 export default async function Music() {
     const lang = normalizeLang((await cookies()).get('lang')?.value)
     const data = await getSafeActivity()
-    const text = (lang === 'no' ? no : en)
+    const text = lang === 'no' ? no : en
 
     return (
         <div className='page-container'>

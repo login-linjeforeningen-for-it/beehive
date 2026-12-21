@@ -10,28 +10,24 @@ type FilterItemProps = {
     filterData?: Record<string, FilterDefinition> | null
 }
 
-export default function FilterItem({filterData}: FilterItemProps) {
-
+export default function FilterItem({ filterData }: FilterItemProps) {
     const [isFilterOpen, setIsFilterOpen] = useState(false)
 
     function toggleFilter() {
         setIsFilterOpen((prevState) => !prevState)
     }
 
-    return(
+    return (
         <>
             <Button
                 href=''
                 variant='secondary-outlined'
                 target='_self'
                 onClick={toggleFilter}
-                trailingIcon={<List className={`w-5 h-5 ${isFilterOpen
-                    ? 'fill-(--color-text-primary)'
-                    : 'fill-(--color-text-regular)'}`}
-                />}
-                className={`1000px:hidden ${
-                    isFilterOpen ? 'active' : ''
-                }`}
+                trailingIcon={
+                    <List className={`w-5 h-5 ${isFilterOpen ? 'fill-(--color-text-primary)' : 'fill-(--color-text-regular)'}`} />
+                }
+                className={`1000px:hidden ${isFilterOpen ? 'active' : ''}`}
             >
                 Filter
             </Button>
@@ -52,17 +48,9 @@ export default function FilterItem({filterData}: FilterItemProps) {
                     1000px:before:border-b-0 1000px:before:border-l-0
                     1000px:before:border-(--color-border-default)
                     1000px:before:top-0 1000px:before:right-0 1000px:before:transition
-                    1000px:before:duration-100 ${isFilterOpen ? 'block' : 'hidden'}`
-                }
+                    1000px:before:duration-100 ${isFilterOpen ? 'block' : 'hidden'}`}
             >
-                {filterData ? (
-                    <FilterGroup
-                        filters={filterData}
-                        close={toggleFilter}
-                    />
-                ) : (
-                    'no filter data'
-                )}
+                {filterData ? <FilterGroup filters={filterData} close={toggleFilter} /> : 'no filter data'}
             </div>
         </>
     )

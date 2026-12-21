@@ -24,29 +24,22 @@ export default async function Article({ title, publishTime, updateTime, informat
                     {lang === 'en' ? 'PUBLISHED: ' : 'PUBLISERT: '}
                     {formatPublishedDate(publishTime, lang)}
                 </span>
-                {publishTime < updateTime &&
+                {publishTime < updateTime && (
                     <span className='text-[0.9rem] text-(--color-text-discreet)'>
                         {lang === 'en' ? 'UPDATED: ' : 'OPPDATERT: '}
                         {formatPublishedDate(updateTime, lang)}
                     </span>
-                }
+                )}
             </div>
             {informational && (
                 <div className='my-4 max-w-160'>
                     {/* @ts-ignore */}
-                    <Alert className='text-[1.1rem]'>
-                        {informational}
-                    </Alert>
+                    <Alert className='text-[1.1rem]'>{informational}</Alert>
                 </div>
             )}
-            {introduction &&
-                <article
-                    className='p-highlighted 800px:max-w-180'
-                    dangerouslySetInnerHTML={{ __html: introduction }}
-                />
-            }
+            {introduction && <article className='p-highlighted 800px:max-w-180' dangerouslySetInnerHTML={{ __html: introduction }} />}
             <article>
-                <MarkdownRender MDstr={description}/>
+                <MarkdownRender MDstr={description} />
             </article>
         </div>
     )

@@ -23,7 +23,7 @@ export default function DateTile({
     varient = 'regular',
     useDayText = false,
     day = false,
-    opacity = 0.75,
+    opacity = 0.75
 }: DateTileProps) {
     const [lang, setLang] = useState<Lang>('no')
     const sTime = new Date(startDate)
@@ -40,39 +40,13 @@ export default function DateTile({
         setLang(temp === 'en' ? 'en' : 'no')
     }, [language])
     const months: Record<Lang, string[]> = {
-        en: [
-            'Jan',
-            'Feb',
-            'Mar',
-            'Apr',
-            'May',
-            'Jun',
-            'Jul',
-            'Aug',
-            'Sep',
-            'Oct',
-            'Nov',
-            'Dec',
-        ],
-        no: [
-            'Jan',
-            'Feb',
-            'Mar',
-            'Apr',
-            'Mai',
-            'Jun',
-            'Jul',
-            'Aug',
-            'Sep',
-            'Okt',
-            'Nov',
-            'Des',
-        ],
+        en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        no: ['Jan', 'Feb', 'Mar', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Des']
     }
 
     const daysOfWeek: Record<Lang, string[]> = {
         en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-        no: ['Søn', 'Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør'],
+        no: ['Søn', 'Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør']
     }
 
     let background: string | undefined
@@ -103,9 +77,7 @@ export default function DateTile({
                     <div
                         className={clsx(
                             'text-white',
-                            isOverlay
-                                ? 'text-[1.2rem] leading-12'
-                                : 'text-[1.3rem] leading-[3.7rem] 400px:text-2xl 400px:leading-16'
+                            isOverlay ? 'text-[1.2rem] leading-12' : 'text-[1.3rem] leading-[3.7rem] 400px:text-2xl 400px:leading-16'
                         )}
                     >
                         {daysOfWeek[lang][sTime.getDay()]}.
@@ -182,9 +154,7 @@ export default function DateTile({
                         {months[lang][sMonth]}
                     </div>
                 </div>
-                <div className={clsx('text-2xl text-white', isOverlay ? 'leading-[1.8rem]' : 'leading-[2.2rem]')}>
-                    -
-                </div>
+                <div className={clsx('text-2xl text-white', isOverlay ? 'leading-[1.8rem]' : 'leading-[2.2rem]')}>-</div>
                 <div className='w-fit'>
                     <div
                         className={clsx(

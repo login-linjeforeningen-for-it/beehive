@@ -50,11 +50,7 @@ function formatCurrency(value: number) {
     return `${formattedNumber} NOK`
 }
 
-export default function HoldingsHistory({
-    locale,
-    text,
-    refreshMs = 5 * 60 * 1000
-}: HoldingsHistoryProps) {
+export default function HoldingsHistory({ locale, text, refreshMs = 5 * 60 * 1000 }: HoldingsHistoryProps) {
     const [range, setRange] = useState<HistoryRange>('1m')
 
     const { data } = useSWR(`/api/fund/holdings/history?range=${range}`, fetcher, {
@@ -75,17 +71,13 @@ export default function HoldingsHistory({
 
     const points = data?.points || []
 
-    const rangeOptions: Array<{ value: HistoryRange, label: string }> = [
+    const rangeOptions: Array<{ value: HistoryRange; label: string }> = [
         { value: '1m', label: text.rangeOption1m },
         { value: '6m', label: text.rangeOption6m }
     ]
 
     if (points.length === 0) {
-        return (
-            <p className='p-regular mt-4 opacity-75'>
-                {text.noHistory}
-            </p>
-        )
+        return <p className='p-regular mt-4 opacity-75'>{text.noHistory}</p>
     }
 
     const width = 620
@@ -103,13 +95,9 @@ export default function HoldingsHistory({
         return padding.left + (index / (points.length - 1)) * (width - padding.left - padding.right)
     }
 
-    const yScale = (value: number) => (
-        padding.top + ((max - value) / spread) * (height - padding.top - padding.bottom)
-    )
+    const yScale = (value: number) => padding.top + ((max - value) / spread) * (height - padding.top - padding.bottom)
 
-    const linePoints = points
-        .map((point, index) => `${xScale(index)},${yScale(point.totalBase)}`)
-        .join(' ')
+    const linePoints = points.map((point, index) => `${xScale(index)},${yScale(point.totalBase)}`).join(' ')
 
     const maxVisibleLabels = range === '6m' ? 5 : 6
     const labelStride = Math.max(1, Math.ceil(points.length / maxVisibleLabels))
@@ -123,9 +111,7 @@ export default function HoldingsHistory({
 
     return (
         <div className='mt-6'>
-            <h3 className='heading-4 mb-2'>
-                {rangeTitle}
-            </h3>
+            <h3 className='heading-4 mb-2'>{rangeTitle}</h3>
             <div className='mb-3 flex flex-wrap gap-2'>
                 {rangeOptions.map((option) => (
                     <button
@@ -165,19 +151,9 @@ export default function HoldingsHistory({
 
                     {points.map((point, index) => (
                         <g key={point.date}>
-                            <circle
-                                cx={xScale(index)}
-                                cy={yScale(point.totalBase)}
-                                r={4}
-                                fill='#FD8738'
-                            />
+                            <circle cx={xScale(index)} cy={yScale(point.totalBase)} r={4} fill='#FD8738' />
                             {index % labelStride === 0 || index === points.length - 1 ? (
-                                <text
-                                    x={xScale(index)}
-                                    y={height - 12}
-                                    textAnchor='middle'
-                                    className='fill-current text-[10px] opacity-70'
-                                >
+                                <text x={xScale(index)} y={height - 12} textAnchor='middle' className='fill-current text-[10px] opacity-70'>
                                     {new Date(`${point.date}T00:00:00.000Z`).toLocaleDateString(locale, {
                                         month: 'short',
                                         ...(range === '6m' ? {} : { day: 'numeric' })

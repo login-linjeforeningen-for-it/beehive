@@ -24,9 +24,12 @@ export async function getJobRow(jobID: number) {
 }
 
 export async function getJobs(
-    skills: string | null = null, cities: string | null = null,
-    organizations: string | null = null, jobtypes: string | null = null,
-    limit = 20, offset = 0
+    skills: string | null = null,
+    cities: string | null = null,
+    organizations: string | null = null,
+    jobtypes: string | null = null,
+    limit = 20,
+    offset = 0
 ): Promise<GetJobsProps | string> {
     const queryParts = new URLSearchParams({ limit: String(limit), offset: String(offset) })
 
@@ -49,15 +52,15 @@ export async function getEventRow(eventID: number) {
     return await fetchWrapper(path)
 }
 
-export async function getEvents({
-    search, offset, limit, orderBy, sort, categories, highlighted
-}: GetParamsProps = {}): Promise<GetEventsProps | string> {
+export async function getEvents({ search, offset, limit, orderBy, sort, categories, highlighted }: GetParamsProps = {}): Promise<
+    GetEventsProps | string
+> {
     const queryParts = new URLSearchParams()
-    if (search)     queryParts.append('search', String(search))
-    if (offset)     queryParts.append('offset', String(offset))
-    if (limit)      queryParts.append('limit', String(limit))
-    if (orderBy)    queryParts.append('order_by', String(orderBy))
-    if (sort)       queryParts.append('sort', String(sort))
+    if (search) queryParts.append('search', String(search))
+    if (offset) queryParts.append('offset', String(offset))
+    if (limit) queryParts.append('limit', String(limit))
+    if (orderBy) queryParts.append('order_by', String(orderBy))
+    if (sort) queryParts.append('sort', String(sort))
     if (categories) queryParts.append('categories', categories)
     if (highlighted) queryParts.append('highlighted', String(highlighted))
 
@@ -93,11 +96,11 @@ export async function getJobOrganizationFilters() {
 // Albums
 export async function getAlbums({ search, offset, limit, orderBy, sort }: GetParamsProps = {}): Promise<GetAlbumsProps | string> {
     const queryParts = new URLSearchParams()
-    if (search)     queryParts.append('search', String(search))
-    if (offset)     queryParts.append('offset', String(offset))
-    if (limit)      queryParts.append('limit', String(limit))
-    if (orderBy)    queryParts.append('order_by', String(orderBy))
-    if (sort)       queryParts.append('sort', String(sort))
+    if (search) queryParts.append('search', String(search))
+    if (offset) queryParts.append('offset', String(offset))
+    if (limit) queryParts.append('limit', String(limit))
+    if (orderBy) queryParts.append('order_by', String(orderBy))
+    if (sort) queryParts.append('sort', String(sort))
 
     const path = `/albums?${queryParts.toString()}`
     return await fetchWrapper(path)
@@ -131,7 +134,7 @@ export async function getActivity(): Promise<Music> {
                 avg_seconds: 0,
                 total_minutes: 0,
                 total_minutes_this_year: 0,
-                total_songs: 0,
+                total_songs: 0
             },
             currentlyListening: [],
             mostPlayedAlbums: [],
@@ -171,7 +174,7 @@ export async function getSafeActivity(): Promise<Music> {
     const data = await getActivity()
     data.mostActiveUsers = []
     data.mostSkippingUsers = []
-    data.currentlyListening = data.currentlyListening.map(song => ({ ...song, user_id: undefined })) as CurrentlyListening[]
+    data.currentlyListening = data.currentlyListening.map((song) => ({ ...song, user_id: undefined })) as CurrentlyListening[]
     return data
 }
 
@@ -181,14 +184,16 @@ export async function getWeather(): Promise<Weather[]> {
     })
     if (typeof response === 'string') return []
 
-    return response.properties.timeseries.map((entry: {
-        time: string
-        data: { instant: { details: { air_temperature: number } }, next_1_hours?: { summary: { symbol_code: string } } }
-    }) => ({
-        time: entry.time,
-        temperature: entry.data.instant.details.air_temperature,
-        symbol: entry.data.next_1_hours?.summary.symbol_code ?? '',
-    }))
+    return response.properties.timeseries.map(
+        (entry: {
+            time: string
+            data: { instant: { details: { air_temperature: number } }; next_1_hours?: { summary: { symbol_code: string } } }
+        }) => ({
+            time: entry.time,
+            temperature: entry.data.instant.details.air_temperature,
+            symbol: entry.data.next_1_hours?.summary.symbol_code ?? ''
+        })
+    )
 }
 
 async function fetchWrapper(path: string, options = {}) {
@@ -197,7 +202,7 @@ async function fetchWrapper(path: string, options = {}) {
     const defaultOptions = {
         method: 'GET',
         headers: {
-            'Content-Type': 'application/json',
+            'Content-Type': 'application/json'
         },
         signal: controller.signal
     }
@@ -213,7 +218,7 @@ async function fetchWrapper(path: string, options = {}) {
 
         clearTimeout(timeout)
         return JSON.parse(data)
-    // eslint-disable-next-line
+        // eslint-disable-next-line
     } catch (error: any) {
         clearTimeout(timeout)
         return JSON.stringify(error.message) || 'Unknown error! Please contact TekKom'

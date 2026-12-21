@@ -19,21 +19,12 @@ type EventSignUpProps = {
     signupDeadline: Date
 }
 
-export default async function EventSignUp({
-    url,
-    full,
-    canceled = false,
-    cap = null,
-    signupRelease,
-    signupDeadline,
-}: EventSignUpProps) {
+export default async function EventSignUp({ url, full, canceled = false, cap = null, signupRelease, signupDeadline }: EventSignUpProps) {
     const lang = ((await cookies()).get('lang')?.value || 'no') as Lang
     const text = lang === 'no' ? no : en
     const now = new Date()
     const isFormsLoginNo = !!url && url.includes('forms.login.no')
-    const formName = isFormsLoginNo
-        ? url.split('/').filter(Boolean).pop() ?? null
-        : null
+    const formName = isFormsLoginNo ? (url.split('/').filter(Boolean).pop() ?? null) : null
     let msg = ''
     let reqSignup = true
     let ready = true
@@ -71,11 +62,12 @@ export default async function EventSignUp({
                 800px:after:h-[2.6rem] 800px:after:absolute
                 800px:after:border-(--color-border-default)
                 800px:after:bottom-0 800px:after:transition
-                800px:after:duration-100 event-signup--${showBtn
-            ? '800px:after:left-0 800px:after:border-b-[0.7rem] 800px:after:border-l-[0.7rem] 800px:after:border-solid'
-            : `group 800px:pb-12 800px:after:border-r-[0.7rem] 800px:after:border-b-[0.7rem] 800px:after:border-solid
-                800px:after:right-0`}`
-            }
+                800px:after:duration-100 event-signup--${
+                    showBtn
+                        ? '800px:after:left-0 800px:after:border-b-[0.7rem] 800px:after:border-l-[0.7rem] 800px:after:border-solid'
+                        : `group 800px:pb-12 800px:after:border-r-[0.7rem] 800px:after:border-b-[0.7rem] 800px:after:border-solid
+                800px:after:right-0`
+                }`}
         >
             <div className='mb-4 text-[1.2rem] font-medium'>{text.signup.title}:</div>
 
@@ -83,41 +75,32 @@ export default async function EventSignUp({
                 <div className='grid grid-cols-[min-content_auto] gap-4 my-4 mb-8'>
                     {isFormsLoginNo && formName ? (
                         <LiveCount formName={formName} lang={lang} />
-                    ) : cap !== null &&
-                        <>
-                            <div className='inline-flex text-(--color-text-discreet)'>
-                                <ConfirmationNumber
-                                    className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                />
-                                {text.info.capacity}:
-                            </div>
-                            <div className='font-medium text-(--color-text-regular) wrap-break-word hyphens-auto'>{cap}</div>
-                        </>
-                    }
+                    ) : (
+                        cap !== null && (
+                            <>
+                                <div className='inline-flex text-(--color-text-discreet)'>
+                                    <ConfirmationNumber className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
+                                    {text.info.capacity}:
+                                </div>
+                                <div className='font-medium text-(--color-text-regular) wrap-break-word hyphens-auto'>{cap}</div>
+                            </>
+                        )
+                    )}
                     {ready && (
                         <>
                             <div className='inline-flex text-(--color-text-discreet)'>
-                                <ExitToApp
-                                    className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                />
-                                {now < signupRelease
-                                    ? text.signup.opens
-                                    : text.signup.hasOpened}
-                                :
+                                <ExitToApp className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
+                                {now < signupRelease ? text.signup.opens : text.signup.hasOpened}:
                             </div>
                             <div className='font-medium text-(--color-text-regular) wrap-break-word hyphens-auto'>
-                                {now < signupRelease
-                                    ? formatDeadlineDate(signupRelease, lang)
-                                    : formatPublishedDate(signupRelease, lang)}
+                                {now < signupRelease ? formatDeadlineDate(signupRelease, lang) : formatPublishedDate(signupRelease, lang)}
                             </div>
                         </>
                     )}
                     {ready && now < signupDeadline && (
                         <>
                             <div className='inline-flex text-(--color-text-discreet)'>
-                                <DisabledByDefault
-                                    className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                />
+                                <DisabledByDefault className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                 {text.signup.closes}:
                             </div>
                             <div className='font-medium text-(--color-text-regular) wrap-break-word hyphens-auto'>
@@ -140,9 +123,7 @@ export default async function EventSignUp({
             {reqSignup && ready && showBtn && (
                 <div className='800px:flex 800px:justify-end'>
                     <Button
-                        trailingIcon={
-                            <ArrowOutward className='w-6 h-6 fill-white' />
-                        }
+                        trailingIcon={<ArrowOutward className='w-6 h-6 fill-white' />}
                         href={url}
                         className='w-full pointer-events-auto cursor-pointer 400px:w-fit 400px:min-w-40'
                         variant='primary'

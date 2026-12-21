@@ -2,14 +2,7 @@ import config from '@config'
 import no from '@text/layout/no.json'
 import en from '@text/layout/en.json'
 import Image from 'next/image'
-import {
-    Footer as UibeeFooter,
-    loginAddress,
-    loginEmail,
-    loginCopyright,
-    loginSocialLinks,
-    type FooterColumn,
-} from 'uibee/components'
+import { Footer as UibeeFooter, loginAddress, loginEmail, loginCopyright, loginSocialLinks, type FooterColumn } from 'uibee/components'
 
 export default function Footer({ lang }: { lang: Lang }) {
     const text = lang === 'no' ? no : en
@@ -19,8 +12,8 @@ export default function Footer({ lang }: { lang: Lang }) {
         items: [
             { label: text.footer.sites.nav.policy, href: '/policy' },
             { label: text.footer.sites.nav.search, href: '/search' },
-            { label: text.footer.sites.nav.pwned, href: '/pwned' },
-        ],
+            { label: text.footer.sites.nav.pwned, href: '/pwned' }
+        ]
     }
 
     return (
@@ -47,15 +40,19 @@ export default function Footer({ lang }: { lang: Lang }) {
                         />
                     </a>
                 ),
-                label: text.footer.sponsor,
+                label: text.footer.sponsor
             }}
             columns={[sites, loginAddress, loginEmail(config.url.mail)]}
             socialLinks={loginSocialLinks}
             copyright={loginCopyright}
-            version={typeof config.version !== 'undefined' ? {
-                tag: config.version,
-                href: `${config.url.github}/beehive`,
-            } : undefined}
+            version={
+                typeof config.version !== 'undefined'
+                    ? {
+                          tag: config.version,
+                          href: `${config.url.github}/beehive`
+                      }
+                    : undefined
+            }
         />
     )
 }

@@ -14,16 +14,15 @@ export default async function About() {
 
     return (
         <div className='page-container'>
-            <h1 className='page-section--normal heading-1 heading-1--top-left-corner'>
-                {text.title}
-            </h1>
+            <h1 className='page-section--normal heading-1 heading-1--top-left-corner'>{text.title}</h1>
             <section className='page-section--normal 800px:mb-20 about-intro'>
-                <p
-                    className='mt-0 max-w-200 p-highlighted'
-                    dangerouslySetInnerHTML={{ __html: text.intro }}
-                />
-                <div className={'flex flex-wrap items-start justify-center gap-[5%] ' +
-                    '800px:flex-nowrap 800px:p-[1rem_0] about-intro_grid-container'}>
+                <p className='mt-0 max-w-200 p-highlighted' dangerouslySetInnerHTML={{ __html: text.intro }} />
+                <div
+                    className={
+                        'flex flex-wrap items-start justify-center gap-[5%] ' +
+                        '800px:flex-nowrap 800px:p-[1rem_0] about-intro_grid-container'
+                    }
+                >
                     <StudyPrograms lang={lang} />
                     <DecoratedPicture
                         imgUrl={`${config.url.cdn}/img/board/group/styret_2026.jpg`}
@@ -39,18 +38,9 @@ export default async function About() {
             <section className='page-section--normal mb-8 800px:mb-20'>
                 <h2 className='heading-2'>{text.about.title}</h2>
                 <div className='800px:my-4 800px:columns-2 800px:gap-16 800px:[column-rule:0.2rem_solid_var(--color-border-default)]'>
-                    <p
-                        className='p-highlighted 800px:mt-0'
-                        dangerouslySetInnerHTML={{ __html: text.about.intro }}
-                    />
-                    <p
-                        className='p-regular'
-                        dangerouslySetInnerHTML={{ __html: text.about.body.p1 }}
-                    />
-                    <p
-                        className='p-regular'
-                        dangerouslySetInnerHTML={{ __html: text.about.body.p2 }}
-                    />
+                    <p className='p-highlighted 800px:mt-0' dangerouslySetInnerHTML={{ __html: text.about.intro }} />
+                    <p className='p-regular' dangerouslySetInnerHTML={{ __html: text.about.body.p1 }} />
+                    <p className='p-regular' dangerouslySetInnerHTML={{ __html: text.about.body.p2 }} />
                 </div>
             </section>
             <section className='page-section--normal about-committees'>
@@ -60,10 +50,7 @@ export default async function About() {
             <CommitteeTabs lang={lang} />
             <section className='page-section--normal 800px:mb-20'>
                 <h2 className='heading-2'>{text.publicDocs.title}</h2>
-                <p
-                    className='p-regular'
-                    dangerouslySetInnerHTML={{ __html: text.publicDocs.body }}
-                />
+                <p className='p-regular' dangerouslySetInnerHTML={{ __html: text.publicDocs.body }} />
                 <ul
                     className='list-none [&>li]:text-(--color-text-regular) [&>li]:before:content-["\2022"]
                         [&>li]:before:text-(--color-primary) [&>li]:before:font-bold

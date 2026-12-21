@@ -151,20 +151,12 @@ export default function SearchPage({ preferredEngine }: { preferredEngine: Engin
                                     border border-(--color-border-default)
                                     bg-(--color-bg-surface) p-3'
                             >
-                                <p className='text-[0.8rem] font-semibold uppercase tracking-[0.14em]'>
-                                    {text.entry.linkLabel}
-                                </p>
-                                <p className='mt-1 break-all text-[0.92rem] text-(--color-text-regular)'>
-                                    {generatedLink}
-                                </p>
+                                <p className='text-[0.8rem] font-semibold uppercase tracking-[0.14em]'>{text.entry.linkLabel}</p>
+                                <p className='mt-1 break-all text-[0.92rem] text-(--color-text-regular)'>{generatedLink}</p>
                             </div>
                         )}
 
-                        {error && (
-                            <p className='mt-3 text-[0.95rem] text-red-500'>
-                                {error}
-                            </p>
-                        )}
+                        {error && <p className='mt-3 text-[0.95rem] text-red-500'>{error}</p>}
                     </form>
                 </section>
             </div>

@@ -2,7 +2,7 @@ import Card from './card'
 
 type TileInfoText = Pick<MusicText, 'average_duration' | 'total_minutes' | 'minutes_this_year' | 'total_songs'>
 
-export default function TileInfo({ data, text, lang }: { data: Music, text: TileInfoText, lang: Lang }) {
+export default function TileInfo({ data, text, lang }: { data: Music; text: TileInfoText; lang: Lang }) {
     const tileInfoData: Array<{ title: string; value: string }> = [
         { title: text.average_duration, value: formatDuration(data.stats.avg_seconds, lang) },
         { title: text.total_minutes, value: formatDuration(data.stats.total_minutes * 60, lang) },

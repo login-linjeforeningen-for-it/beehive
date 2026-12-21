@@ -14,7 +14,7 @@ import clsx from '@utils/clsx'
 import { normalizeLang } from '@utils/lang'
 import type { CSSProperties } from 'react'
 
-export default async function JobadsListItem({ jobad }: {jobad: GetJobProps}) {
+export default async function JobadsListItem({ jobad }: { jobad: GetJobProps }) {
     const lang = normalizeLang((await cookies()).get('lang')?.value)
 
     function useTags(publishTime: string, highlight: boolean) {
@@ -36,10 +36,7 @@ export default async function JobadsListItem({ jobad }: {jobad: GetJobProps}) {
         showTags && '400px:grid-rows-[1.6rem_auto]'
     )
 
-    const detailClassName = clsx(
-        'flex flex-row text-[0.9rem] leading-[1.4em] text-(--color-text-regular)',
-        '800px:text-[0.95rem]'
-    )
+    const detailClassName = clsx('flex flex-row text-[0.9rem] leading-[1.4em] text-(--color-text-regular)', '800px:text-[0.95rem]')
 
     const iconClassName = 'h-6 w-6 fill-(--color-text-discreet) pr-[0.3rem] text-[1.3em] align-top'
 
@@ -53,9 +50,8 @@ export default async function JobadsListItem({ jobad }: {jobad: GetJobProps}) {
                     jobad.highlight && 'transition-[background] duration-200 400px:mb-4 1000px:mb-8'
                 )}
             >
-                <div className={wrapperClassName}
-                >
-                    {showTags &&
+                <div className={wrapperClassName}>
+                    {showTags && (
                         <div className='flex h-min gap-2 400px:col-span-2 800px:col-start-2 800px:col-end-3 800px:row-start-1'>
                             <Tags
                                 highlight={jobad.highlight}
@@ -65,7 +61,7 @@ export default async function JobadsListItem({ jobad }: {jobad: GetJobProps}) {
                                 ongoing={false}
                             />
                         </div>
-                    }
+                    )}
                     <div
                         className={clsx(
                             'vt-morph relative flex aspect-5/2 h-20 w-50 items-center justify-center rounded-(--border-radius)',
@@ -110,25 +106,25 @@ export default async function JobadsListItem({ jobad }: {jobad: GetJobProps}) {
                             )}
                         >
                             <li className={detailClassName}>
-                                <HourglassBottom className={iconClassName}/>
+                                <HourglassBottom className={iconClassName} />
                                 {formatDeadlineDate(new Date(jobad.time_expire), lang)}
                             </li>
                             <li className={detailClassName}>
-                                <Apartment className={iconClassName}/>
+                                <Apartment className={iconClassName} />
                                 {lang === 'en' ? jobad.organization.name_en : jobad.organization.name_no}
                             </li>
-                            {jobad.job_type &&
+                            {jobad.job_type && (
                                 <li className={detailClassName}>
-                                    <WorkHistory className={iconClassName}/>
+                                    <WorkHistory className={iconClassName} />
                                     {lang === 'en' ? jobad.job_type.name_en : jobad.job_type.name_no}
                                 </li>
-                            }
-                            {jobad.cities && jobad.cities.length > 0 &&
+                            )}
+                            {jobad.cities && jobad.cities.length > 0 && (
                                 <li className={clsx(detailClassName, 'items-center')}>
                                     <Pin className={iconClassName} />
                                     {formatCities(jobad.cities)}
                                 </li>
-                            }
+                            )}
                         </ul>
                     </div>
                 </div>
@@ -163,5 +159,5 @@ function formatCities(cities: unknown[]) {
         arr.push(cities[i])
     }
 
-    return (arr.join(', '))
+    return arr.join(', ')
 }

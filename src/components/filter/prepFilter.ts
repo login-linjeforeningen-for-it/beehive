@@ -38,7 +38,7 @@ export default function prepFilter(
         filters[optionId] = {
             id: optionId,
             label: getLabel(value),
-            count: Number(value[countKey] || 1),
+            count: Number(value[countKey] || 1)
         }
     }
 

@@ -30,7 +30,7 @@ export function rgbToHex(r: number, g: number, b: number) {
  * @returns The RGB representation of the color.
  */
 export function hexToRgb(hex: string): RGB {
-    if (!isValidHex(hex)) return {r: 0, g: 0, b: 0}
+    if (!isValidHex(hex)) return { r: 0, g: 0, b: 0 }
 
     let r = 0
     let g = 0
@@ -69,9 +69,9 @@ export function hexToRgba(hex: string, alpha: number) {
  * @returns The adjusted RGB color.
  */
 export function adjustBrightnessRGB(rgb: RGB, percent: number) {
-    const r = Math.min(255, Math.max(0, Math.round(rgb.r + (rgb.r * percent))))
-    const g = Math.min(255, Math.max(0, Math.round(rgb.g + (rgb.g * percent))))
-    const b = Math.min(255, Math.max(0, Math.round(rgb.b + (rgb.b * percent))))
+    const r = Math.min(255, Math.max(0, Math.round(rgb.r + rgb.r * percent)))
+    const g = Math.min(255, Math.max(0, Math.round(rgb.g + rgb.g * percent)))
+    const b = Math.min(255, Math.max(0, Math.round(rgb.b + rgb.b * percent)))
     return { r, g, b }
 }
 

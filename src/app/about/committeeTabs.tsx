@@ -169,9 +169,7 @@ export default function CommitteeTabs({ lang }: { lang: Lang }) {
                 </div>
             </TabContent>
             <TabContent id='bar' activeTab={activeTab}>
-                <h3 className='heading-3 flex items-center gap-2'>
-                    {text.committeeSection.barkom.title}
-                </h3>
+                <h3 className='heading-3 flex items-center gap-2'>{text.committeeSection.barkom.title}</h3>
                 <div className='grid grid-cols-1 gap-12 items-start 800px:grid-cols-[auto_11rem]'>
                     <div className='max-w-180'>
                         <p className='p-highlighted' dangerouslySetInnerHTML={{ __html: text.committeeSection.barkom.intro }} />

@@ -5,16 +5,7 @@ import en from '@text/layout/en.json'
 import no from '@text/layout/no.json'
 import config from '@config'
 import Office from '@components/svg/symbols/office'
-import {
-    Activity,
-    BookOpen,
-    FolderOpen,
-    Globe,
-    Heart,
-    Images,
-    Music,
-    UserRound
-} from 'lucide-react'
+import { Activity, BookOpen, FolderOpen, Globe, Heart, Images, Music, UserRound } from 'lucide-react'
 
 type TopBarProps = {
     onlyLogo: boolean
@@ -25,10 +16,11 @@ type TopBarProps = {
 
 export default function Topbar({ onlyLogo, theme, lang, accessToken }: TopBarProps) {
     const text = lang === 'no' ? no : en
-    const navbarClassName = 'site-header [view-transition-name:site-header] '
-        + 'bg-transparent! max-800px:[&.topbar--open]:h-screen '
-        + 'max-800px:[&.topbar--open]:bg-(--color-bg-topbar-open) '
-        + '800px:[&.topbar--open]:h-(--h-topbar)'
+    const navbarClassName =
+        'site-header [view-transition-name:site-header] ' +
+        'bg-transparent! max-800px:[&.topbar--open]:h-screen ' +
+        'max-800px:[&.topbar--open]:bg-(--color-bg-topbar-open) ' +
+        '800px:[&.topbar--open]:h-(--h-topbar)'
 
     return (
         <div className='relative flex items-center'>

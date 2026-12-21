@@ -20,16 +20,7 @@ type ChartProps = {
     fullWidth: number
 }
 
-export default function Chart({
-    chartData,
-    yScale,
-    selected,
-    setHover,
-    setSelected,
-    height,
-    padding,
-    fullWidth
-}: ChartProps) {
+export default function Chart({ chartData, yScale, selected, setHover, setSelected, height, padding, fullWidth }: ChartProps) {
     const points = chartData.map((d, i) => `${xScale(i)},${yScale(d.count)}`).join(' ')
     const areaPoints = `${xScale(0)},${height - padding.bottom} ${points} ${xScale(chartData.length - 1)},${height - padding.bottom}`
 
@@ -43,14 +34,7 @@ export default function Chart({
             <polygon points={areaPoints} fill='url(#chartGradient)' />
 
             {/* Line */}
-            <polyline
-                points={points}
-                fill='none'
-                stroke='#fd8738AA'
-                strokeWidth={2.5}
-                strokeLinecap='round'
-                strokeLinejoin='round'
-            />
+            <polyline points={points} fill='none' stroke='#fd8738AA' strokeWidth={2.5} strokeLinecap='round' strokeLinejoin='round' />
 
             {/* Points */}
             {chartData.map((d, i) => {
@@ -71,7 +55,7 @@ export default function Chart({
                         onClick={() => setSelected(d.raw)}
                         style={{
                             stroke: isSelected ? '#fd8738DD' : 'transparent',
-                            strokeWidth: isSelected ? 3 : 0,
+                            strokeWidth: isSelected ? 3 : 0
                         }}
                     />
                 )

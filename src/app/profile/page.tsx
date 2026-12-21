@@ -1,19 +1,6 @@
 import config from '@config'
-import {
-    formatProfileDate,
-    getAuthentikProfile,
-    getProfileAttributes,
-    getProfileInitials,
-    getReadableGroupName,
-} from '@utils/profile'
-import {
-    BadgeCheck,
-    DatabaseZap,
-    Lock,
-    LogIn,
-    ShieldCheck,
-    UserRound,
-} from 'lucide-react'
+import { formatProfileDate, getAuthentikProfile, getProfileAttributes, getProfileInitials, getReadableGroupName } from '@utils/profile'
+import { BadgeCheck, DatabaseZap, Lock, LogIn, ShieldCheck, UserRound } from 'lucide-react'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import no from '@text/profile/no.json'
@@ -27,7 +14,7 @@ export default async function ProfilePage() {
     const text = lang === 'no' ? no : en
     const groups = [
         ...(profile?.groups || []),
-        ...(profile?.authentik.groups || []).map(getReadableGroupName).filter((group): group is string => Boolean(group)),
+        ...(profile?.authentik.groups || []).map(getReadableGroupName).filter((group): group is string => Boolean(group))
     ].filter((group, index, allGroups) => allGroups.indexOf(group) === index)
     const attributes = getProfileAttributes(profile)
 
@@ -35,8 +22,10 @@ export default async function ProfilePage() {
         return (
             <main className='page-container'>
                 <section className='page-section--normal flex flex-col items-center py-24 text-center'>
-                    <div className='mb-6 flex h-20 w-20 items-center justify-center rounded-(--border-radius-large)
-                        border border-(--color-border-default) bg-(--color-bg-surface)'>
+                    <div
+                        className='mb-6 flex h-20 w-20 items-center justify-center rounded-(--border-radius-large)
+                        border border-(--color-border-default) bg-(--color-bg-surface)'
+                    >
                         <UserRound className='h-9 w-9 text-(--color-primary)' />
                     </div>
                     <h1 className='heading-1 mb-4'>{text.loginTitle}</h1>
@@ -60,8 +49,10 @@ export default async function ProfilePage() {
                 <h1 className='heading-1 heading-1--top-left-corner'>{text.eyebrow}</h1>
                 <p className='p-highlighted'>{text.description}</p>
 
-                <div className='mt-6 flex items-start gap-5 border border-(--color-border-default)
-                    bg-(--color-bg-surface) rounded-(--border-radius-large) p-5'>
+                <div
+                    className='mt-6 flex items-start gap-5 border border-(--color-border-default)
+                    bg-(--color-bg-surface) rounded-(--border-radius-large) p-5'
+                >
                     <div
                         className='flex h-14 w-14 shrink-0 items-center justify-center
                             rounded-(--border-radius) text-xl font-bold text-white'
@@ -70,12 +61,8 @@ export default async function ProfilePage() {
                         {getProfileInitials(profile)}
                     </div>
                     <div className='min-w-0 flex-1'>
-                        <h2 className='text-2xl font-bold text-(--color-text-main) leading-tight'>
-                            {profile?.name || profile?.username}
-                        </h2>
-                        <p className='mt-1 text-sm text-(--color-text-regular) wrap-break-word'>
-                            {profile?.email || text.unavailable}
-                        </p>
+                        <h2 className='text-2xl font-bold text-(--color-text-main) leading-tight'>{profile?.name || profile?.username}</h2>
+                        <p className='mt-1 text-sm text-(--color-text-regular) wrap-break-word'>{profile?.email || text.unavailable}</p>
                         <div className='mt-3 flex flex-wrap gap-2'>
                             <InfoPill
                                 icon={<BadgeCheck className='h-3.5 w-3.5' />}
@@ -118,7 +105,7 @@ export default async function ProfilePage() {
                             ['Nickname', profile?.nickname],
                             ['Given name', profile?.givenName],
                             ['Family name', profile?.familyName],
-                            ['Email', profile?.email],
+                            ['Email', profile?.email]
                         ]}
                     />
                     {profile?.authentik.available ? (
@@ -133,7 +120,7 @@ export default async function ProfilePage() {
                                     ['Type', profile.authentik.type],
                                     ['Path', profile.authentik.path],
                                     ['Created', formatProfileDate(profile.authentik.dateJoined, lang)],
-                                    ['Last login', formatProfileDate(profile.authentik.lastLogin, lang)],
+                                    ['Last login', formatProfileDate(profile.authentik.lastLogin, lang)]
                                 ]}
                             />
                         </div>
@@ -187,11 +174,13 @@ function InfoList({ rows }: { rows: Array<[string, unknown]> }) {
 
 function InfoPill({ icon, label, active }: { icon: React.ReactNode; label: string; active: boolean }) {
     return (
-        <span className={`inline-flex items-center gap-1.5 rounded-(--border-radius) border px-2.5 py-1 text-xs font-medium ${
-            active
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                : 'border-(--color-border-default) bg-(--color-bg-body) text-(--color-text-regular)'
-        }`}>
+        <span
+            className={`inline-flex items-center gap-1.5 rounded-(--border-radius) border px-2.5 py-1 text-xs font-medium ${
+                active
+                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                    : 'border-(--color-border-default) bg-(--color-bg-body) text-(--color-text-regular)'
+            }`}
+        >
             {icon}
             {label}
         </span>

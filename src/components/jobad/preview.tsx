@@ -9,9 +9,7 @@ import { normalizeLang } from '@utils/lang'
 
 export default async function JobadsPreview() {
     const jobadsResponse = await getJobs(null, null, null, null, 3, 0)
-    const jobads = typeof jobadsResponse === 'string' || !Array.isArray(jobadsResponse.jobs)
-        ? []
-        : jobadsResponse.jobs
+    const jobads = typeof jobadsResponse === 'string' || !Array.isArray(jobadsResponse.jobs) ? [] : jobadsResponse.jobs
     const lang = normalizeLang((await cookies()).get('lang')?.value)
     const text = lang === 'no' ? no : en
 
@@ -19,9 +17,7 @@ export default async function JobadsPreview() {
         <>
             <section test-id='jobs' className='pt-8 max-w-(--w-page) 800px:px-4 800px:mx-auto 1000px:w-full'>
                 <div className='flex justify-between items-center px-8 1000px:px-4'>
-                    <h2 className='py-2 font-normal text-2xl'>
-                        {text.jobadsPreview.title}
-                    </h2>
+                    <h2 className='py-2 font-normal text-2xl'>{text.jobadsPreview.title}</h2>
                     <Link
                         href='/career'
                         className='group relative block p-[.5em_1.5em_.5em_1em]
@@ -32,9 +28,7 @@ export default async function JobadsPreview() {
                             after:border-solid after:border-(--color-link-primary)
                             after:transform after:-rotate-45 after:z-5 after:transition-all'
                     >
-                        <span className='hidden 350px:block group-hover:text-(--color-link-primary)'>
-                            {text.jobadsPreview.seeAll}
-                        </span>
+                        <span className='hidden 350px:block group-hover:text-(--color-link-primary)'>{text.jobadsPreview.seeAll}</span>
                     </Link>
                 </div>
                 {jobads.length > 0 && (

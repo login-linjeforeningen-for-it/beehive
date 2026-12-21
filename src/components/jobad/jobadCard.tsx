@@ -22,13 +22,13 @@ export default async function JobadCard({ jobad, highlight = true, disableTags =
 
     const highlightClass = highlight
         ? [
-            'border-[0.13rem]',
-            'border-transparent',
-            '[background:linear-gradient(var(--color-bg-body),var(--color-bg-body))_padding-box,' +
-                'var(--gradient-highlight)_border-box]',
-            'hover:[background:linear-gradient(var(--color-bg-surface),var(--color-bg-surface))_padding-box,' +
-                'var(--gradient-highlight-hover)_border-box]',
-        ].join(' ')
+              'border-[0.13rem]',
+              'border-transparent',
+              '[background:linear-gradient(var(--color-bg-body),var(--color-bg-body))_padding-box,' +
+                  'var(--gradient-highlight)_border-box]',
+              'hover:[background:linear-gradient(var(--color-bg-surface),var(--color-bg-surface))_padding-box,' +
+                  'var(--gradient-highlight-hover)_border-box]'
+          ].join(' ')
         : 'hover:bg-(--color-bg-surface)'
 
     return (
@@ -50,9 +50,11 @@ export default async function JobadCard({ jobad, highlight = true, disableTags =
                     >
                         {jobad.banner_image || jobad.organization.logo ? (
                             <Image
-                                src={jobad.organization.logo
-                                    ? `${config.url.cdn}/img/organizations/${jobad.organization.logo}`
-                                    : `${config.url.cdn}/img/jobs/${jobad.banner_image}`}
+                                src={
+                                    jobad.organization.logo
+                                        ? `${config.url.cdn}/img/organizations/${jobad.organization.logo}`
+                                        : `${config.url.cdn}/img/jobs/${jobad.banner_image}`
+                                }
                                 alt={jobad.banner_image ?? 'Job banner image'}
                                 fill={true}
                                 className='block h-full w-full rounded-none border-none object-cover object-center'
@@ -76,12 +78,12 @@ export default async function JobadCard({ jobad, highlight = true, disableTags =
                         </div>
                         <ul className='my-2 flex list-none flex-wrap gap-x-4'>
                             <li className='flex w-full text-[0.9rem] leading-[1.4em] text-(--color-text-regular) 800px:text-[0.95rem]'>
-                                <HourglassBottom className='w-6 fill-(--color-text-regular) pr-[0.3rem] text-[1.3em] align-top'/>
+                                <HourglassBottom className='w-6 fill-(--color-text-regular) pr-[0.3rem] text-[1.3em] align-top' />
                                 {formatDeadlineDate(new Date(jobad.time_expire), lang)}
                             </li>
                             {jobad.cities && (
                                 <li className='flex w-full text-[0.9rem] leading-[1.4em] text-(--color-text-regular) 800px:text-[0.95rem]'>
-                                    <Pin className='w-6 fill-(--color-text-regular) pr-[0.3rem] text-[1.3em] align-top'/>
+                                    <Pin className='w-6 fill-(--color-text-regular) pr-[0.3rem] text-[1.3em] align-top' />
                                     {jobad.cities.join(' ')}
                                 </li>
                             )}

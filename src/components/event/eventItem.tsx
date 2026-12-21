@@ -23,22 +23,19 @@ type EventListItemProps = {
     variant: string
 }
 
-export default async function EventListItem({ event, highlight = true, disableTags = false, variant='list-item' }: EventListItemProps) {
+export default async function EventListItem({ event, highlight = true, disableTags = false, variant = 'list-item' }: EventListItemProps) {
     const storedLang = (await cookies()).get('lang')?.value
-    const lang: Lang = (storedLang?.includes('en') ? 'en' : 'no')
+    const lang: Lang = storedLang?.includes('en') ? 'en' : 'no'
     const isCard = variant === 'card'
-    const eventDetailIconClass =
-        'pr-[0.3rem] text-[1.3em] align-top text-(--color-text-regular)'
+    const eventDetailIconClass = 'pr-[0.3rem] text-[1.3em] align-top text-(--color-text-regular)'
     const itemClassName = clsx(
         'group p-0.5 cursor-pointer rounded-[0.4rem] mx-auto list-none transition-[background] duration-200',
         highlight && '[background:var(--gradient-highlight)] hover:[background:var(--gradient-highlight-hover)]',
-        isCard ? 'w-full max-w-[30rem] h-full' : (highlight ? 'my-4' : 'my-[0.2rem]')
+        isCard ? 'w-full max-w-[30rem] h-full' : highlight ? 'my-4' : 'my-[0.2rem]'
     )
     const wrapperClassName = clsx(
         'z-2 rounded-(--border-radius) bg-(--color-bg-body) transition-colors duration-200 group-hover:bg-(--color-bg-surface)',
-        isCard
-            ? 'p-4 h-full flex flex-col 400px:p-[5%]'
-            : 'grid grid-cols-[min-content_auto_min-content] w-full p-2 600px:p-4'
+        isCard ? 'p-4 h-full flex flex-col 400px:p-[5%]' : 'grid grid-cols-[min-content_auto_min-content] w-full p-2 600px:p-4'
     )
     const pictureBaseClassName = 'vt-morph relative overflow-hidden aspect-5/2 bg-[rgba(128,128,128,0.05)]'
     const cardPictureClassName = clsx(pictureBaseClassName, 'rounded-(--border-radius)')
@@ -122,28 +119,22 @@ export default async function EventListItem({ event, highlight = true, disableTa
                     <div className={infoClassName}>
                         <div className={nameClassName}>{lang === 'en' && event.name_en ? event.name_en : event.name_no}</div>
                         <ul className={detailsClassName}>
-                            {(event.time_type.toLowerCase() != 'whole_day') &&
+                            {event.time_type.toLowerCase() != 'whole_day' && (
                                 <li className='flex text-[0.9rem]'>
-                                    <Schedule
-                                        className={`h-5.5 w-5.5 fill-(--color-text-main) ${eventDetailIconClass}`}
-                                    />
-                                    {event.time_type.toLowerCase() != 'to_be_determined' ?
-                                        formatEventStartDate(new Date(event.time_start), lang)
-                                        :
-                                        'TBD'
-                                    }
+                                    <Schedule className={`h-5.5 w-5.5 fill-(--color-text-main) ${eventDetailIconClass}`} />
+                                    {event.time_type.toLowerCase() != 'to_be_determined'
+                                        ? formatEventStartDate(new Date(event.time_start), lang)
+                                        : 'TBD'}
                                 </li>
-                            }
+                            )}
                             {event.location && (
                                 <li className='flex text-[0.9rem]'>
-                                    <Pin
-                                        className={`h-6 w-6 fill-(--color-text-main) ${eventDetailIconClass}`}
-                                    />
+                                    <Pin className={`h-6 w-6 fill-(--color-text-main) ${eventDetailIconClass}`} />
                                     {lang === 'en' ? event.location.name_en : event.location.name_no}
                                 </li>
                             )}
                         </ul>
-                        {useTags(event.time_publish, event.highlight, event.canceled, event.is_full, isOngoing(startDate, endDate)) &&
+                        {useTags(event.time_publish, event.highlight, event.canceled, event.is_full, isOngoing(startDate, endDate)) && (
                             <div className={tagsClassName}>
                                 <Tags
                                     highlight={event.highlight}
@@ -153,9 +144,9 @@ export default async function EventListItem({ event, highlight = true, disableTa
                                     ongoing={isOngoing(startDate, endDate)}
                                 />
                             </div>
-                        }
+                        )}
                     </div>
-                    {!isCard &&
+                    {!isCard && (
                         <div className={listPictureClassName} style={bannerVtStyle}>
                             {event.image_small ? (
                                 <Image
@@ -169,7 +160,7 @@ export default async function EventListItem({ event, highlight = true, disableTa
                                 getDefaultBanner(event.category.name_no, event.category.color, bannerImageClassName)
                             )}
                         </div>
-                    }
+                    )}
                 </div>
             </div>
         </Link>

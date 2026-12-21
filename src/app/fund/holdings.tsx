@@ -48,9 +48,7 @@ export default function HoldingsTotalLive({
     currency = 'NOK',
     updatedAt
 }: HoldingsTotalLiveProps) {
-    const fallbackData = typeof totalBase === 'number' && typeof updatedAt === 'number'
-        ? { totalBase, currency, updatedAt }
-        : undefined
+    const fallbackData = typeof totalBase === 'number' && typeof updatedAt === 'number' ? { totalBase, currency, updatedAt } : undefined
 
     const { data } = useSWR('/api/fund/holdings', fetcher, {
         refreshInterval: refreshMs,
@@ -93,13 +91,8 @@ export default function HoldingsTotalLive({
                 {formatCurrency(displayTotal)}
             </p>
             {displayUpdatedAt && (
-                <p
-                    className={`p-regular mt-2 transition-opacity duration-500 ease-out ${
-                        isAnimating ? 'opacity-80' : 'opacity-70'
-                    }`}
-                >
-                    {text.updatedAtLabel}{' '}
-                    {new Date(displayUpdatedAt).toLocaleTimeString(locale)}
+                <p className={`p-regular mt-2 transition-opacity duration-500 ease-out ${isAnimating ? 'opacity-80' : 'opacity-70'}`}>
+                    {text.updatedAtLabel} {new Date(displayUpdatedAt).toLocaleTimeString(locale)}
                 </p>
             )}
         </>

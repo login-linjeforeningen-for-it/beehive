@@ -2,7 +2,6 @@ import { getCookie } from 'utilbee/utils'
 import { useEffect, useState } from 'react'
 import { normalizeLang } from '@utils/lang'
 
-
 export default function useLang<T extends object>(no: T, en: T) {
     const [lang, setLang] = useState<Lang>('no')
 

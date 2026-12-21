@@ -32,12 +32,7 @@ export default async function LandingPage() {
                     '1200px:mx-auto 1200px:max-w-280'
                 )}
             >
-                <div
-                    className={clsx(
-                        '800px:flex 800px:items-center 800px:justify-around',
-                        '800px:gap-16 1000px:gap-20 1200px:gap-28'
-                    )}
-                >
+                <div className={clsx('800px:flex 800px:items-center 800px:justify-around', '800px:gap-16 1000px:gap-20 1200px:gap-28')}>
                     <div className='mx-auto block w-full max-w-200'>
                         <LoginLogo />
                     </div>
@@ -76,18 +71,13 @@ export default async function LandingPage() {
                             )}
                         >
                             {/* @ts-ignore */}
-                            <Button
-                                href='events'
-                                leadingIcon={<Calendar className='w-6 h-6 fill-white'/>}
-                                variant='primary'
-                                target=''
-                            >
+                            <Button href='events' leadingIcon={<Calendar className='w-6 h-6 fill-white' />} variant='primary' target=''>
                                 {text.heroSection.secondaryButton}
                             </Button>
                             {/* @ts-ignore */}
                             <Button
                                 href='about'
-                                leadingIcon={<School className='w-6 h-6 fill-(--color-text-main)'/>}
+                                leadingIcon={<School className='w-6 h-6 fill-(--color-text-main)' />}
                                 variant='ghost'
                                 target=''
                             >

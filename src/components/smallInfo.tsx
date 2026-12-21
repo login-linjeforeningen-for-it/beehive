@@ -10,11 +10,12 @@ export default async function SmallInfo() {
     const theme = (await cookies()).get('theme')?.value || 'dark'
     const lang = normalizeLang((await cookies()).get('lang')?.value)
     const text = lang === 'no' ? no : en
-    const readMoreLinkClassName = 'mt-4 p-[.7rem_1rem_.7rem_0] text-[1.3rem] w-fit block link link--primary relative '
-        + 'after:content-[""] after:absolute after:w-[0.8em] after:h-[0.8em] after:bottom-[0.4em] after:right-[0.4em] '
-        + 'after:border-r-[0.2em] after:border-b-[0.2em] after:border-r-transparent after:border-b-transparent '
-        + 'after:transition-all after:duration-200 hover:after:border-r-(--color-link-primary) '
-        + 'hover:after:border-b-(--color-link-primary) hover:after:right-0 hover:after:bottom-0'
+    const readMoreLinkClassName =
+        'mt-4 p-[.7rem_1rem_.7rem_0] text-[1.3rem] w-fit block link link--primary relative ' +
+        'after:content-[""] after:absolute after:w-[0.8em] after:h-[0.8em] after:bottom-[0.4em] after:right-[0.4em] ' +
+        'after:border-r-[0.2em] after:border-b-[0.2em] after:border-r-transparent after:border-b-transparent ' +
+        'after:transition-all after:duration-200 hover:after:border-r-(--color-link-primary) ' +
+        'hover:after:border-b-(--color-link-primary) hover:after:right-0 hover:after:bottom-0'
 
     function getSponsorPath() {
         if (theme === 'light') {
@@ -35,10 +36,7 @@ export default async function SmallInfo() {
                 <div className='order-2 800px:col-span-3 w-full max-w-124 m-auto p-[1rem_0]'>
                     <h2 className='heading-2'>{text.whoAreWe.title}</h2>
                     <p className='p-regular'>{text.whoAreWe.body}</p>
-                    <Link
-                        className={readMoreLinkClassName}
-                        href='about'
-                    >
+                    <Link className={readMoreLinkClassName} href='about'>
                         {text.readMore}
                     </Link>
                 </div>
@@ -53,17 +51,15 @@ export default async function SmallInfo() {
                 />
             </div>
 
-            <div className='max-w-300 w-full m-[3rem_auto] grid gap-x-16 p-4 grid-cols-1
+            <div
+                className='max-w-300 w-full m-[3rem_auto] grid gap-x-16 p-4 grid-cols-1
                 800px:p-[8rem_2rem_0] 800px:grid-cols-7 800px:gap-16
                 1000px:gap-20 1200px:gap-24'
             >
                 <div className='order-2 800px:order-1 800px:col-span-3 w-full max-w-124 m-auto p-[1rem_0]'>
                     <h2 className='heading-2'>{text.companiesInfo.title}</h2>
                     <p className='p-regular'>{text.companiesInfo.body}</p>
-                    <Link
-                        className={readMoreLinkClassName}
-                        href='companies'
-                    >
+                    <Link className={readMoreLinkClassName} href='companies'>
                         {text.readMore}
                     </Link>
                 </div>
@@ -78,18 +74,15 @@ export default async function SmallInfo() {
                 />
             </div>
 
-            <div className='max-w-300 w-full m-[3rem_auto] grid gap-x-16 p-4 grid-cols-1
+            <div
+                className='max-w-300 w-full m-[3rem_auto] grid gap-x-16 p-4 grid-cols-1
                 800px:p-[8rem_2rem_0] 800px:grid-cols-7 800px:gap-16
                 1000px:gap-20 1200px:gap-24'
             >
                 <div className='order-2 800px:col-span-3 w-full max-w-124 m-auto p-[1rem_0]'>
                     <h2 className='heading-2'>{text.sponsor.title}</h2>
                     <p className='p-regular'>{text.sponsor.body}</p>
-                    <a
-                        className={readMoreLinkClassName}
-                        href='https://www.mnemonic.io/'
-                        target='_blank'
-                    >
+                    <a className={readMoreLinkClassName} href='https://www.mnemonic.io/' target='_blank'>
                         {text.readMore}
                     </a>
                 </div>

@@ -4,13 +4,16 @@ import { ArrowRight, Megaphone } from 'lucide-react'
 import { cookies } from 'next/headers'
 import { normalizeLang } from '@utils/lang'
 
-const announcementText: Record<Lang, {
-    banner: string
-    title: string
-    body: string
-    button: string
-    closeLabel: string
-}> = {
+const announcementText: Record<
+    Lang,
+    {
+        banner: string
+        title: string
+        body: string
+        button: string
+        closeLabel: string
+    }
+> = {
     no: {
         banner: 'Kunngjøring',
         title: 'Hei, kjære Norsk Tipping-krigere og fans!',

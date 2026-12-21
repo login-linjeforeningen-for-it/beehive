@@ -33,9 +33,10 @@ export default async function JobadPage({ params }: PromisedPageProps) {
     const lang = normalizeLang((await cookies()).get('lang')?.value)
     const text = lang === 'no' ? no : en
     const temp_empty = lang === 'no' ? 'Oi! Her var det tomt... ' : 'Oh! Looks empty... '
-    const jobadPageLayoutClass = 'grid items-start grid-cols-1 gap-y-6 '
-        + '800px:grid-cols-[20rem_minmax(0,1fr)] 800px:gap-x-[5%] 800px:gap-y-8 800px:pt-12 800px:px-8 '
-        + '800px:max-w-[calc(var(--w-page)+4rem)] 800px:mx-auto'
+    const jobadPageLayoutClass =
+        'grid items-start grid-cols-1 gap-y-6 ' +
+        '800px:grid-cols-[20rem_minmax(0,1fr)] 800px:gap-x-[5%] 800px:gap-y-8 800px:pt-12 800px:px-8 ' +
+        '800px:max-w-[calc(var(--w-page)+4rem)] 800px:mx-auto'
 
     return (
         <>
@@ -102,31 +103,25 @@ export default async function JobadPage({ params }: PromisedPageProps) {
                             </div>
                             <div className='grid grid-cols-[min-content_auto] gap-4 mb-12'>
                                 <div className='text-(--color-text-discreet) inline-flex items-start'>
-                                    <HourglassBottom
-                                        className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                    />
+                                    <HourglassBottom className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                     {text.details.deadline}:
                                 </div>
                                 <div className='jobad-details_value'>
                                     {formatDeadlineDate(
                                         // @ts-ignore
                                         new Date(jobad.time_expire),
-                                        lang,
+                                        lang
                                     )}
                                     {/* @ts-ignore */}
                                     {deadlineWarning(new Date(jobad.time_expire)) && (
-                                        <Acute
-                                            className='w-fit pr-0 ml-2 text-center leading-6 fill-(--color-text-primary)'
-                                        />
+                                        <Acute className='w-fit pr-0 ml-2 text-center leading-6 fill-(--color-text-primary)' />
                                     )}
                                 </div>
                                 {/* @ts-ignore */}
                                 {jobad.position_title_no && (
                                     <>
                                         <div className='text-(--color-text-discreet) inline-flex items-start'>
-                                            <Badge
-                                                className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                            />
+                                            <Badge className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                             {text.details.position}:
                                         </div>
                                         <div className='jobad-details_value'>
@@ -136,9 +131,7 @@ export default async function JobadPage({ params }: PromisedPageProps) {
                                     </>
                                 )}
                                 <div className='text-(--color-text-discreet) inline-flex items-start'>
-                                    <WorkHistory
-                                        className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                    />
+                                    <WorkHistory className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                     {text.details.type}:
                                 </div>
                                 <div className='jobad-details_value'>
@@ -152,9 +145,7 @@ export default async function JobadPage({ params }: PromisedPageProps) {
                                             className='flex-row text-(--color-text-discreet)
                                             inline-flex'
                                         >
-                                            <Pin
-                                                className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                            />
+                                            <Pin className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                             {/* @ts-ignore */}
                                             {jobad.cities.length > 1 ? text.details.locations : text.details.location}:
                                         </div>
@@ -168,9 +159,7 @@ export default async function JobadPage({ params }: PromisedPageProps) {
                                 {jobad.skills && jobad.skills.length > 0 && (
                                     <>
                                         <div className='text-(--color-text-discreet) inline-flex items-start'>
-                                            <Wrench
-                                                className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)'
-                                            />
+                                            <Wrench className='w-8 pr-2 text-center leading-6 fill-(--color-text-discreet)' />
                                             {text.details.skills}:
                                         </div>
                                         <div className='jobad-details_value'>

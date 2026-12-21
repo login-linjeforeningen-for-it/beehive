@@ -13,7 +13,7 @@ type LangToggleProps = {
     serverLang: Lang
 }
 
-export default function LangToggle({serverLang}: LangToggleProps) {
+export default function LangToggle({ serverLang }: LangToggleProps) {
     const [lang, setLang] = useState<'no' | 'en'>(serverLang)
     const [jump, setJump] = useState(false)
 
@@ -34,7 +34,7 @@ export default function LangToggle({serverLang}: LangToggleProps) {
         router.refresh()
     }
 
-    return(
+    return (
         <button
             value={lang}
             onClick={handleClick}
@@ -46,7 +46,7 @@ export default function LangToggle({serverLang}: LangToggleProps) {
             )}
         >
             <i className={clsx('mt-[-0.1rem] text-[1.4rem] leading-8', jump && 'animate-[lang-jump_0.4s_1]')}>
-                <Language className='h-[1.4rem] w-[1.4rem] fill-(--color-text-main) in-[.topbar--open]:fill-white'/>
+                <Language className='h-[1.4rem] w-[1.4rem] fill-(--color-text-main) in-[.topbar--open]:fill-white' />
             </i>
             {' ' + lang}
         </button>

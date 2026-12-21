@@ -19,7 +19,10 @@ export function Clock({ lang }: { lang: Lang }) {
         setNow(new Date())
         const tick = setInterval(() => setNow(new Date()), 1000)
         const reload = setInterval(async () => {
-            const healthy = await fetch('/api/health', { cache: 'no-store' }).then(response => response.ok, () => false)
+            const healthy = await fetch('/api/health', { cache: 'no-store' }).then(
+                (response) => response.ok,
+                () => false
+            )
             if (healthy) window.location.reload()
         }, RELOAD_MS)
         return () => {
@@ -40,10 +43,10 @@ export function Clock({ lang }: { lang: Lang }) {
     )
 }
 
-export function Music({ initialData, lang }: { initialData: Music, lang: Lang }) {
+export function Music({ initialData, lang }: { initialData: Music; lang: Lang }) {
     const { data } = useSWR<Music>('/api/music', fetcher, {
         refreshInterval: 5000,
-        fallbackData: initialData,
+        fallbackData: initialData
     })
 
     return (
