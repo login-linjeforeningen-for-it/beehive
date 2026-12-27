@@ -1,62 +1,14 @@
 {
   "title": "System Status",
-  "intro": "See whether Login's services are healthy right now, and how they have behaved over the latest checks.",
   "allOperational": "Everything looks healthy",
   "someIssues": "Some services need attention",
-  "summary": {
-    "services": "Services monitored",
-    "healthy": "Healthy now",
-    "avgResponse": "Average response time",
-    "lastUpdated": "Last updated"
-  },
-  "legend": {
-    "title": "Recent checks",
-    "description": "Newest check on the left. Green means healthy, amber means planned downtime, red means unavailable."
-  },
-  "toggle": {
-    "compact": "Compact",
-    "expanded": "Expanded",
-    "showDetails": "Details",
-    "hideDetails": "Hide"
-  },
-  "service": {
-    "status": "Status",
-    "monitorId": "Monitor ID",
-    "enabled": "Monitoring enabled",
-    "url": "Address",
-    "urls": "Monitored targets",
-    "checkStatus": "Check status",
-    "port": "Port",
-    "maxConsecutiveFailures": "Allowed failed checks",
-    "uptime": "Uptime",
-    "tags": "Tags",
-    "latestCheck": "Latest check",
-    "responseTime": "Response time",
-    "plannedDowntime": "Planned downtime",
-    "note": "Note",
-    "timestamp": "Checked at",
-    "certificate": "Certificate",
-    "certificateValid": "Certificate valid",
-    "subject": "Subject",
-    "issuer": "Issuer",
-    "validFrom": "Valid from",
-    "validTo": "Valid to",
-    "keyType": "Key type",
-    "dnsNames": "DNS names",
-    "recentChecks": "Recent checks"
-  },
-  "values": {
-    "yes": "Yes",
-    "no": "No",
-    "none": "None",
-    "unknown": "Unknown",
-    "disabled": "Disabled",
-    "notAvailable": "Not available"
-  },
-  "statuses": {
-    "healthy": "Healthy",
-    "issues": "Issues detected",
-    "planned": "Planned downtime",
-    "disabled": "Disabled"
-  }
+  "unavailable": "Could not get the status right now. Try again in a little while.",
+  "servicesUp": "Services up",
+  "legend": "Each bar is one check, one every 10 minutes, newest on the right. A tall green bar means the service answered, a short red bar means it did not. Uptime covers at most the last 24 hours.",
+  "answered": "Recent checks answered",
+  "uptime": "Uptime",
+  "responseTime": "Response time",
+  "up": "Up",
+  "down": "Down",
+  "notAvailable": "Not available"
 }

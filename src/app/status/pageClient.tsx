@@ -1,18 +1,18 @@
 'use client'
 
-import { ChevronDown, Clock3, HeartPulse, ShieldAlert, ShieldCheck, ShieldX, TimerReset, Watch } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { CircleCheck, CircleX } from 'lucide-react'
+import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Badge } from 'uibee/components'
 import en from '@text/status/en.json'
 import no from '@text/status/no.json'
 
 type StatusText = typeof en
 
-export default function PageClient({ lang, monitoring }: { lang: Lang; monitoring: MonitoringService[] }) {
+export default function PageClient({ lang, monitoring }: { lang: Lang; monitoring: MonitoringService[] | null }) {
     const router = useRouter()
     const text = lang === 'no' ? no : en
-    const summary = useMemo(() => getSummary(monitoring), [monitoring])
+    const services = monitoring ?? []
+    const up = services.filter((service) => service.state === 'up').length
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -29,26 +29,23 @@ export default function PageClient({ lang, monitoring }: { lang: Lang; monitorin
                     <div className='max-w-190'>
                         <h1 className='heading-1 heading-1--top-left-corner mb-0!'>{text.title}</h1>
                         <p className='mt-3 border-l-4 border-l-(--color-primary) pl-3 text-(--color-text-regular)'>
-                            {summary.healthyServices === summary.totalServices ? text.allOperational : text.someIssues}
+                            {!services.length ? text.unavailable : up === services.length ? text.allOperational : text.someIssues}
                         </p>
                     </div>
 
-                    <div className='mt-5 grid gap-3 700px:grid-cols-2 1000px:grid-cols-4'>
-                        <SummaryCard label={text.summary.services} value={String(summary.totalServices)} />
-                        <SummaryCard label={text.summary.healthy} value={`${summary.healthyServices}/${summary.totalServices}`} />
-                        <SummaryCard label={text.summary.avgResponse} value={formatDelay(summary.averageDelay)} />
-                        <SummaryCard
-                            label={text.summary.lastUpdated}
-                            value={summary.lastUpdated ? formatTimestamp(summary.lastUpdated, lang) : text.values.notAvailable}
-                        />
-                    </div>
-
-                    <p className='mt-4 text-sm text-(--color-text-discreet)'>{text.legend.description}</p>
+                    {services.length > 0 && (
+                        <>
+                            <p className='mt-5 text-(--color-text-main)'>
+                                {text.servicesUp}: {up}/{services.length}
+                            </p>
+                            <p className='mt-2 max-w-200 text-sm text-(--color-text-discreet)'>{text.legend}</p>
+                        </>
+                    )}
                 </section>
 
                 <section className='grid gap-4 1000px:grid-cols-2'>
-                    {monitoring.map((service) => (
-                        <ServiceCard key={service.id} service={service} lang={lang} text={text} />
+                    {services.map((service) => (
+                        <ServiceCard key={service.id} service={service} text={text} />
                     ))}
                 </section>
             </div>
@@ -56,260 +53,47 @@ export default function PageClient({ lang, monitoring }: { lang: Lang; monitorin
     )
 }
 
-function ServiceCard({ service, lang, text }: { service: MonitoringService; lang: Lang; text: StatusText }) {
-    const [open, setOpen] = useState(false)
-    const latestBar = service.bars[0]
-    const averageDelay = getAverageDelay(service.bars)
+function ServiceCard({ service, text }: { service: MonitoringService; text: StatusText }) {
+    const isUp = service.state === 'up'
+    const Icon = isUp ? CircleCheck : CircleX
+    const checks = service.history.slice(-30)
+
     return (
-        <article
-            onClick={() => setOpen((prev) => !prev)}
-            className={
-                'rounded-lg bg-(--color-bg-surface) p-4 800px:p-5 cursor-pointer hover:bg-(--color-bg-surface-raised) transition-colors'
-            }
-        >
-            <div className='flex items-center justify-between gap-3'>
-                <h2 className='text-[1.1rem] font-semibold leading-tight text-(--color-text-main)'>{service.name}</h2>
-                <ChevronDown className={`h-4 w-4 shrink-0 text-(--color-text-discreet) transition-transform ${open ? 'rotate-180' : ''}`} />
+        <article className='min-w-0 rounded-lg bg-(--color-bg-surface) p-4 800px:p-5'>
+            <div className='flex items-start justify-between gap-3'>
+                <h2 className='min-w-0 wrap-break-word text-[1.1rem] font-semibold leading-tight text-(--color-text-main)'>
+                    {service.name}
+                </h2>
+                <p className='flex shrink-0 items-center gap-1.5 text-sm font-semibold text-(--color-text-main)'>
+                    <Icon className={`h-4 w-4 ${isUp ? 'text-[#23a55a]' : 'text-[#d9534f]'}`} aria-hidden />
+                    {isUp ? text.up : text.down}
+                </p>
             </div>
 
-            <div className='mt-3 grid gap-3 800px:grid-cols-[minmax(0,1fr)_14rem]'>
-                <div className='flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm text-(--color-text-regular)'>
-                    <InlineMetric icon={HeartPulse} value={`${service.uptime}%`} label={text.service.uptime} />
-                    <InlineMetric
-                        icon={TimerReset}
-                        value={latestBar ? formatDelay(latestBar.delay) : text.values.notAvailable}
-                        label={text.service.responseTime}
-                    />
-                    <InlineMetric icon={Watch} value={formatDelay(averageDelay)} label={text.summary.avgResponse} />
-                    <InlineMetric
-                        icon={Clock3}
-                        value={latestBar ? formatTimestamp(latestBar.timestamp, lang) : text.values.notAvailable}
-                        label={text.service.timestamp}
-                    />
-                </div>
-
-                <div className='flex items-end justify-start overflow-x-auto 800px:justify-end'>
-                    <div className='flex items-end gap-1 pb-1'>
-                        {service.bars
-                            .slice(0, 30)
-                            .toReversed()
-                            .map((bar, index) => (
-                                <div
-                                    key={`${service.id}-${bar.timestamp}-${index}`}
-                                    className={`h-8 w-1.5 shrink-0 rounded-full ${getBarClassName(bar)}`}
-                                    title={getBarTitle(bar, lang, text)}
-                                />
-                            ))}
-                    </div>
-                </div>
+            <div className='mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-(--color-text-regular)'>
+                <p>
+                    {text.uptime}: {service.uptime}%
+                </p>
+                <p>
+                    {text.responseTime}: {isUp ? `${service.time} ms` : text.notAvailable}
+                </p>
             </div>
 
-            {open ? (
-                <div className='mt-3 rounded-lg bg-(--color-bg-body) p-4'>
-                    <div className='grid gap-4 700px:grid-cols-2'>
-                        <DetailRow label={text.service.monitorId} value={String(service.id)} />
-                        <DetailRow label={text.service.enabled} value={booleanText(service.enabled, text)} />
-                        <DetailRow label={text.service.url} value={service.url || text.values.notAvailable} />
-                        <DetailRow label={text.service.port} value={String(service.port)} />
-                        <DetailRow label={text.service.maxConsecutiveFailures} value={String(service.maxConsecutiveFailures)} />
-                        <DetailRow
-                            label={text.service.responseTime}
-                            value={latestBar ? formatDelay(latestBar.delay) : text.values.notAvailable}
-                        />
-                        <DetailRow label={text.service.note} value={latestBar?.note || text.values.none} />
-                        <DetailRow
-                            label={text.service.timestamp}
-                            value={latestBar ? formatTimestamp(latestBar.timestamp, lang) : text.values.notAvailable}
-                        />
-                    </div>
-
-                    {service.checks?.length ? (
-                        <div className='mt-4 border-t border-(--color-border-default) pt-4'>
-                            <h3 className='text-sm font-semibold text-(--color-text-main)'>{text.service.urls}</h3>
-                            <div className='mt-3 grid gap-2'>
-                                {service.checks.map((check) => (
-                                    <div
-                                        key={`${service.id}-${check.name}-${check.url}`}
-                                        className='rounded-(--border-radius) bg-(--color-bg-surface) px-3 py-2'
-                                    >
-                                        <div className='flex flex-wrap items-center justify-between gap-2'>
-                                            <p className='text-sm font-medium text-(--color-text-main)'>{check.name}</p>
-                                            <Badge
-                                                text={check.status ? text.statuses.healthy : text.statuses.issues}
-                                                variant={check.status ? 'success' : 'danger'}
-                                            />
-                                        </div>
-                                        <p className='mt-1 wrap-break-word text-xs text-(--color-text-regular)'>{check.url}</p>
-                                        <p className='mt-1 text-xs text-(--color-text-discreet)'>
-                                            {text.service.checkStatus}: {check.actualStatus ?? text.values.unknown}
-                                            {check.expectedStatus ? ` / ${check.expectedStatus}` : ''} · {formatDelay(check.delay)}
-                                        </p>
-                                        <p className='mt-1 text-xs text-(--color-text-discreet)'>{check.note}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    ) : null}
-
-                    <div className='mt-4 border-t border-(--color-border-default) pt-4'>
-                        <div className='flex items-center justify-between'>
-                            <h3 className='text-sm font-semibold text-(--color-text-main)'>{text.service.certificate}</h3>
-                            {getCertStatus(service.certificate)}
-                        </div>
-                        {service.certificate ? (
-                            <div className='mt-3 grid gap-3 700px:grid-cols-2'>
-                                <DetailRow label={text.service.subject} value={service.certificate.subjectCN} />
-                                <DetailRow label={text.service.issuer} value={getCertificateIssuer(service.certificate)} />
-                                <DetailRow
-                                    label={text.service.validFrom}
-                                    value={formatCertificateDate(service.certificate.validFrom, lang, text)}
-                                />
-                                <DetailRow
-                                    label={text.service.validTo}
-                                    value={formatCertificateDate(service.certificate.validTo, lang, text)}
-                                />
-                                <DetailRow label={text.service.keyType} value={service.certificate.keyType} />
-                                <DetailRow
-                                    label={text.service.dnsNames}
-                                    value={service.certificate.dnsNames}
-                                    className='700px:col-span-2'
-                                />
-                            </div>
-                        ) : null}
-                    </div>
-                </div>
-            ) : null}
+            <div
+                role='img'
+                aria-label={`${text.answered}: ${checks.filter((time) => time !== null).length}/${checks.length}`}
+                className='mt-3 flex h-8 items-end justify-end gap-0.5'
+            >
+                {checks.map((time, index) => (
+                    <div
+                        key={index}
+                        className={`max-w-1.5 flex-1 rounded-full ${
+                            time === null ? 'h-3 bg-[#d9534f] in-[.light]:bg-[#db6a67]' : 'h-8 bg-[#23a55a] in-[.light]:bg-[#3fbf70]'
+                        }`}
+                        title={time === null ? text.down : `${time} ms`}
+                    />
+                ))}
+            </div>
         </article>
     )
-}
-
-function SummaryCard({ label, value }: { label: string; value: string }) {
-    return (
-        <div className='rounded-lg bg-(--color-bg-body) px-4 py-3'>
-            <p className='text-xs uppercase tracking-[0.12em] text-(--color-text-discreet)'>{label}</p>
-            <p className='mt-1 text-[1.05rem] font-semibold text-(--color-text-main)'>{value}</p>
-        </div>
-    )
-}
-
-function InlineMetric({ icon: Icon, label, value }: { icon: typeof Clock3; label: string; value: string }) {
-    return (
-        <div className='flex min-w-0 items-center gap-2'>
-            <Icon className='h-4 w-4 shrink-0 text-(--color-text-discreet)' />
-            <span className='truncate text-(--color-text-main)' title={`${label}: ${value}`}>
-                {value}
-            </span>
-        </div>
-    )
-}
-
-function DetailRow({ label, value, className = '' }: { label: string; value: string; className?: string }) {
-    return (
-        <div className={className}>
-            <p className='text-xs uppercase tracking-[0.12em] text-(--color-text-discreet)'>{label}</p>
-            <p className='mt-1 wrap-break-word text-sm text-(--color-text-main)'>{value}</p>
-        </div>
-    )
-}
-
-type StatusLevel = 'healthy' | 'issues' | 'planned' | 'disabled'
-
-function getCertStatus(certificate: MonitoringCertificate | undefined) {
-    if (!certificate || !certificate.valid) return <ShieldX className='h-4 w-4 text-red-400' />
-    if (certificate.subjectCN === certificate.issuer.cn) return <ShieldAlert className='h-4 w-4 text-orange-400' />
-    return <ShieldCheck className='h-4 w-4 text-green-400' />
-}
-
-function getServiceStatus(service: MonitoringService): StatusLevel {
-    if (!service.enabled) {
-        return 'disabled'
-    }
-
-    const latestBar = service.bars[0]
-    if (!latestBar) {
-        return 'disabled'
-    }
-
-    if (latestBar.expectedDown) {
-        return 'planned'
-    }
-
-    return latestBar.status ? 'healthy' : 'issues'
-}
-
-function getBarClassName(bar: MonitoringBar) {
-    if (bar.expectedDown) {
-        return 'bg-[#d9a52c] in-[.light]:bg-[#f1c75b]'
-    }
-
-    return bar.status ? 'bg-[#23a55a] in-[.light]:bg-[#3fbf70]' : 'bg-[#d9534f] in-[.light]:bg-[#db6a67]'
-}
-
-function getAverageDelay(bars: MonitoringBar[]) {
-    const delays = bars.map((bar) => bar.delay)
-    if (!delays.length) {
-        return 0
-    }
-
-    return Math.round(delays.reduce((sum, value) => sum + value, 0) / delays.length)
-}
-
-function getSummary(monitoring: MonitoringService[]) {
-    const latestBars = monitoring.map((service) => service.bars[0]).filter(Boolean) as MonitoringBar[]
-    const healthyServices = monitoring.filter((service) => getServiceStatus(service) === 'healthy').length
-    const averageDelay = getAverageDelay(latestBars)
-    const lastUpdated =
-        latestBars.map((bar) => bar.timestamp).sort((left, right) => new Date(right).getTime() - new Date(left).getTime())[0] || null
-
-    return {
-        totalServices: monitoring.length,
-        healthyServices,
-        averageDelay,
-        lastUpdated
-    }
-}
-
-function formatDelay(delay: number) {
-    return `${delay || 0} ms`
-}
-
-function formatTimestamp(timestamp: string, lang: Lang) {
-    return new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-        timeZone: 'Europe/Oslo'
-    }).format(new Date(timestamp))
-}
-
-function formatCertificateDate(value: string, lang: Lang, text: StatusText) {
-    const timestamp = new Date(value)
-    if (Number.isNaN(timestamp.getTime())) {
-        return text.values.notAvailable
-    }
-
-    return new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-        timeZone: 'Europe/Oslo'
-    }).format(timestamp)
-}
-
-function booleanText(value: boolean, text: StatusText) {
-    return value ? text.values.yes : text.values.no
-}
-
-function getCertificateIssuer(certificate: MonitoringCertificate) {
-    return [certificate.issuer.name, certificate.issuer.cn].filter(Boolean).join(' ')
-}
-
-function getBarTitle(bar: MonitoringBar, lang: Lang, text: StatusText) {
-    const status = bar.expectedDown ? text.statuses.planned : bar.status ? text.statuses.healthy : text.statuses.issues
-
-    return [
-        `${text.service.status}: ${status}`,
-        `${text.service.responseTime}: ${formatDelay(bar.delay)}`,
-        `${text.service.plannedDowntime}: ${booleanText(bar.expectedDown, text)}`,
-        `${text.service.note}: ${bar.note || text.values.none}`,
-        `${text.service.timestamp}: ${formatTimestamp(bar.timestamp, lang)}`
-    ].join('\n')
 }

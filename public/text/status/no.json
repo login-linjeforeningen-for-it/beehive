@@ -1,62 +1,14 @@
 {
   "title": "Systemstatus",
-  "intro": "Se om Login sine tjenester er friske akkurat nå, og hvordan de har oppført seg i de siste sjekkene.",
   "allOperational": "Alt ser friskt ut",
   "someIssues": "Noen tjenester trenger oppmerksomhet",
-  "summary": {
-    "services": "Overvåkede tjenester",
-    "healthy": "Friske nå",
-    "avgResponse": "Gjennomsnittlig responstid",
-    "lastUpdated": "Sist oppdatert"
-  },
-  "legend": {
-    "title": "Nylige sjekker",
-    "description": "Nyeste sjekk til venstre. Grønn betyr frisk, ravfarget betyr planlagt nedetid, og rød betyr utilgjengelig."
-  },
-  "toggle": {
-    "compact": "Kompakt",
-    "expanded": "Utvidet",
-    "showDetails": "Detaljer",
-    "hideDetails": "Skjul"
-  },
-  "service": {
-    "status": "Status",
-    "monitorId": "Overvåkings-ID",
-    "enabled": "Overvåking aktiv",
-    "url": "Adresse",
-    "urls": "Overvåkede mål",
-    "checkStatus": "Sjekkstatus",
-    "port": "Port",
-    "maxConsecutiveFailures": "Tillatte feilede sjekker",
-    "uptime": "Oppetid",
-    "tags": "Tagger",
-    "latestCheck": "Siste sjekk",
-    "responseTime": "Responstid",
-    "plannedDowntime": "Planlagt nedetid",
-    "note": "Merknad",
-    "timestamp": "Sjekket",
-    "certificate": "Sertifikat",
-    "certificateValid": "Gyldig sertifikat",
-    "subject": "Emne",
-    "issuer": "Utsteder",
-    "validFrom": "Gyldig fra",
-    "validTo": "Gyldig til",
-    "keyType": "Nøkkeltype",
-    "dnsNames": "DNS-navn",
-    "recentChecks": "Nylige sjekker"
-  },
-  "values": {
-    "yes": "Ja",
-    "no": "Nei",
-    "none": "Ingen",
-    "unknown": "Ukjent",
-    "disabled": "Skrudd av",
-    "notAvailable": "Ikke tilgjengelig"
-  },
-  "statuses": {
-    "healthy": "Frisk",
-    "issues": "Problemer oppdaget",
-    "planned": "Planlagt nedetid",
-    "disabled": "Skrudd av"
-  }
+  "unavailable": "Klarte ikke å hente statusen akkurat nå. Prøv igjen om litt.",
+  "servicesUp": "Tjenester oppe",
+  "legend": "Hver stolpe er én sjekk, én hvert 10. minutt, med den nyeste til høyre. En høy grønn stolpe betyr at tjenesten svarte, en kort rød stolpe betyr at den ikke gjorde det. Oppetiden gjelder høyst det siste døgnet.",
+  "answered": "Nylige sjekker med svar",
+  "uptime": "Oppetid",
+  "responseTime": "Responstid",
+  "up": "Oppe",
+  "down": "Nede",
+  "notAvailable": "Ikke tilgjengelig"
 }

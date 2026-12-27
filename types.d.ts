@@ -731,51 +731,13 @@ declare global {
 
     type Issue = 'domains' | 'logs' | 'server' | 'pods'
 
-    type MonitoringBar = {
-        status: boolean
-        delay: number
-        expectedDown: boolean
-        note: string | null
-        timestamp: string
-    }
-
-    type MonitoringCheck = {
-        name: string
-        url: string
-        status: boolean
-        delay: number
-        expectedStatus?: number
-        actualStatus?: number
-        note: string
-    }
-
-    type MonitoringCertificateIssuer = {
-        cn: string
-        name: string
-    }
-
-    type MonitoringCertificate = {
-        valid: boolean
-        subjectCN: string
-        issuer: MonitoringCertificateIssuer
-        validFrom: string
-        validTo: string
-        keyType: string
-        dnsNames: string
-    }
-
     type MonitoringService = {
-        id: number
+        id: string
         name: string
-        enabled: boolean
-        url: string
-        port: number
-        maxConsecutiveFailures: number
-        bars: MonitoringBar[]
-        uptime: string
-        tags: string[]
-        certificate?: MonitoringCertificate
-        checks?: MonitoringCheck[]
+        state: 'up' | 'down'
+        uptime: number
+        time: number
+        history: (number | null)[]
     }
 
     type EngineKey = 'google' | 'duckduckgo' | 'brave'

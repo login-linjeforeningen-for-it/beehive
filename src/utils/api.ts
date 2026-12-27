@@ -118,9 +118,9 @@ export async function getAlbum(albumID: number): Promise<GetAlbumProps | string>
 }
 
 // Status
-export async function getStatus(): Promise<MonitoringService[]> {
-    const response = await fetchWrapper(`${config.url.beekeeper}/monitoring`)
-    return typeof response === 'string' ? [] : response
+export async function getStatus(): Promise<MonitoringService[] | null> {
+    const response = await fetchWrapper(`${config.url.beekeeper}/status`)
+    return typeof response === 'string' ? null : response
 }
 
 // Music
