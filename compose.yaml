@@ -10,8 +10,6 @@ services:
             - "${PORT:-3000}:3000"
         env_file:
             - .env
-        environment:
-            BEEKEEPER_API_URL: ${BEEKEEPER_API_URL:-https://beekeeper.login.no/api}
         healthcheck:
             test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ || exit 1"]
             interval: 30s
