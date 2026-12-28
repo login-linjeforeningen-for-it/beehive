@@ -20,7 +20,6 @@ const config = {
         queenbee: 'https://queenbee.login.no',
         forms: 'https://forms.login.no',
         github: 'https://github.com/login-linjeforeningen-for-it',
-        gitlab: 'https://gitlab.login.no',
         mail: 'kontakt@login.no',
         discordUser: 'https://discord.com/users/',
         spotifyImage: 'https://i.scdn.co/image',

@@ -107,12 +107,6 @@ export default function StudyPrograms({ lang }: { lang: Lang }) {
                         <ArrowOutward className='max-w-6 w-full h-6 fill-(--color-text-main)' />
                     </Link>
                 </li>
-                <li className={clsx('flex flex-row', contentItemClassName)}>
-                    <Link href='https://www.ntnu.edu/studies/macs' target='_blank' className='flex flex-row items-center gap-2'>
-                        {text.master.applied}
-                        <ArrowOutward className='max-w-6 w-full h-6 fill-(--color-text-main)' />
-                    </Link>
-                </li>
                 <li className={clsx(contentItemClassName, 'pb-4')}>
                     <Link href='https://cosi-master.eu' target='_blank' className='flex flex-row items-center gap-2'>
                         {text.master.colorimg}
