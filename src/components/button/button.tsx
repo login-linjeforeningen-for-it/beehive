@@ -157,6 +157,8 @@ export default function Button({
             target={target}
             rel={target === '_blank' ? 'noopener noreferrer' : undefined}
             onClick={onClick}
+            aria-disabled={disabled || undefined}
+            tabIndex={disabled ? -1 : undefined}
             {...props}
         >
             {content}

@@ -83,7 +83,8 @@ export default async function Page({ searchParams }: PageProps) {
                                     variant='secondary-outlined'
                                     target='_self'
                                     trailingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)' />}
-                                    href='https://workerbee.login.no/api/calendar'
+                                    href='#'
+                                    disabled
                                 >
                                     {text.calendar}
                                 </Button>
@@ -100,7 +101,8 @@ export default async function Page({ searchParams }: PageProps) {
                                     variant='secondary-outlined'
                                     target='_self'
                                     trailingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)' />}
-                                    href='https://workerbee.login.no/api/calendar'
+                                    href='#'
+                                    disabled
                                 >
                                     {text.calendar}
                                 </Button>
@@ -111,7 +113,8 @@ export default async function Page({ searchParams }: PageProps) {
                                 variant='secondary-outlined'
                                 target='_self'
                                 leadingIcon={<Download className='w-6 h-6 fill-(--color-text-regular)' />}
-                                href='https://workerbee.login.no/api/calendar'
+                                href='#'
+                                disabled
                             />
                             <GroupToggle
                                 options={[
