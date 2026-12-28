@@ -3,7 +3,6 @@ import {
     ArrowUpRight,
     BookOpen,
     ClipboardList,
-    Code2,
     Gamepad2,
     GitBranch,
     GraduationCap,
@@ -91,14 +90,6 @@ const groups: Group[] = [
                 icon: <LayoutDashboard className='size-4.5' />,
                 external: true,
                 host: 'queenbee.login.no'
-            },
-            {
-                name: 'Git',
-                description: 'Interne repositories og kode.',
-                url: config.url.git,
-                icon: <Code2 className='size-4.5' />,
-                external: true,
-                host: 'git.login.no'
             },
             {
                 name: 'GitHub',

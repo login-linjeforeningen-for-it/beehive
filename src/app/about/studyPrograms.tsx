@@ -114,7 +114,7 @@ export default function StudyPrograms({ lang }: { lang: Lang }) {
                     </Link>
                 </li>
                 <li className={clsx(contentItemClassName, 'pb-4')}>
-                    <Link href='https://www.ntnu.no/studier/mscosi' target='_blank' className='flex flex-row items-center gap-2'>
+                    <Link href='https://cosi-master.eu' target='_blank' className='flex flex-row items-center gap-2'>
                         {text.master.colorimg}
                         <ArrowOutward className='max-w-6 w-full h-6 fill-(--color-text-main)' />
                     </Link>

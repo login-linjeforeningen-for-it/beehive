@@ -19,7 +19,6 @@ const config = {
         studentbee: 'https://studentbee.login.no',
         queenbee: 'https://queenbee.login.no',
         forms: 'https://forms.login.no',
-        git: 'https://git.login.no',
         github: 'https://github.com/login-linjeforeningen-for-it',
         gitlab: 'https://gitlab.login.no',
         mail: 'kontakt@login.no',
