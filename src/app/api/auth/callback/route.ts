@@ -9,7 +9,6 @@ export async function GET(request: NextRequest) {
         clientID: config.authentik.clientId,
         clientSecret: config.authentik.clientSecret,
         redirectPath: config.authPath.callback,
-        userInfoURL: config.authentik.userinfo,
-        tokenRedirectPath: config.authPath.token
+        userInfoURL: config.authentik.userinfo
     })
 }

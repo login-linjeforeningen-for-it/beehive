@@ -14,6 +14,10 @@ sub vcl_recv {
         return (pass);
     }
 
+    if (req.url ~ "^/api/auth/") {
+        return (pass);
+    }
+
     if (req.url ~ "^/pwned(/|\?|$)") {
         return (pass);
     }

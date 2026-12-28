@@ -17,7 +17,7 @@
     "react-dom": "^19.3.1",
     "react-snowfall": "^2.4.0",
     "swr": "^2.5.1",
-    "uibee": "^3.4.1",
+    "uibee": "^4.0.0",
     "utilbee": "^1.4.9",
     "yahoo-finance2": "^4.0.6"
   },
